@@ -254,29 +254,67 @@ CANDLE_COLS.forEach((col, i) => {
 });
 paintLeft();
 // optional: actually blow into the phone mic
-let micStream = null, micRaf = 0;
-function stopMic() { cancelAnimationFrame(micRaf); if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; } $('#blowBtn').classList.remove('on'); }
-$('#blowBtn').addEventListener('click', async () => {
-  const btn = $('#blowBtn');
-  if (micStream) { stopMic(); btn.textContent = '🎤 or actually blow into your phone'; return; }
+// Phones filter "noise" by default, and blowing IS noise, so those filters are switched off.
+// Detection listens for the low rumble wind makes on a mic, compared with the room's normal level.
+let micStream = null, micRaf = 0, micSink = null;
+const blowBtn = $('#blowBtn');
+const BLOW_LABEL = '🎤 or actually blow into your phone';
+function stopMic() {
+  cancelAnimationFrame(micRaf);
+  if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
+  if (micSink) { try { micSink.disconnect(); } catch (e) {} micSink = null; }
+  blowBtn.classList.remove('on'); blowBtn.style.setProperty('--lvl', 0);
+  $('#cake').style.setProperty('--wind', 0);
+  if (lit) blowBtn.textContent = BLOW_LABEL; else blowBtn.hidden = true;
+}
+async function getMic() {
+  const raw = { echoCancellation: false, noiseSuppression: false, autoGainControl: false };
+  try { return await navigator.mediaDevices.getUserMedia({ audio: raw }); }
+  catch (e) { if (e.name === 'NotAllowedError' || e.name === 'SecurityError') throw e; return navigator.mediaDevices.getUserMedia({ audio: true }); }
+}
+blowBtn.addEventListener('click', async () => {
+  if (micStream) { stopMic(); return; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { blowBtn.textContent = 'mic only works on the real link 😭 tapping works tho'; return; }
+  const ctx = audioCtx();
+  blowBtn.textContent = '🎤 asking for the mic…';
   try {
-    micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    const an = audioCtx().createAnalyser(); an.fftSize = 512;
-    AC.createMediaStreamSource(micStream).connect(an);
-    const buf = new Uint8Array(an.fftSize); let loud = 0, cool = 0;
-    btn.classList.add('on'); btn.textContent = '🌬️ blow now… (tap to stop)';
+    micStream = await getMic();
+    if (ctx.state !== 'running') { try { await ctx.resume(); } catch (e) {} }
+    const an = ctx.createAnalyser(); an.fftSize = 1024; an.smoothingTimeConstant = .2;
+    const src = ctx.createMediaStreamSource(micStream);
+    // some browsers only run an analyser that leads somewhere, so feed it into a silent output
+    micSink = ctx.createGain(); micSink.gain.value = 0;
+    src.connect(an); an.connect(micSink); micSink.connect(ctx.destination);
+    const freq = new Uint8Array(an.frequencyBinCount), wave = new Uint8Array(an.fftSize);
+    const hzPerBin = ctx.sampleRate / an.fftSize, lowBins = Math.max(4, Math.round(1500 / hzPerBin));
+    let base = null, frames = 0, hot = 0, cool = 0;
+    blowBtn.classList.add('on'); blowBtn.innerHTML = '🌬️ blow at the screen! <small>(tap to stop)</small><i class="mic-meter"><b></b></i>';
     const loop = () => {
-      an.getByteTimeDomainData(buf);
-      let sum = 0; for (const v of buf) sum += ((v - 128) / 128) ** 2;
-      const rms = Math.sqrt(sum / buf.length);
-      $('#cake').style.setProperty('--wind', Math.min(1, rms * 4).toFixed(2));
-      loud = rms > .18 ? loud + 1 : 0;
+      if (!micStream) return;
+      if (ctx.state !== 'running') ctx.resume().catch(() => {});
+      an.getByteFrequencyData(freq); an.getByteTimeDomainData(wave);
+      let low = 0; for (let i = 1; i <= lowBins; i++) low += freq[i]; low /= lowBins;
+      let sum = 0; for (const v of wave) sum += ((v - 128) / 128) ** 2;
+      const rms = Math.sqrt(sum / wave.length);
+      frames++;
+      if (base === null) base = low;
+      // learn the room's normal level for the first ~half second, then only while quiet
+      if (frames < 30 || low < base + 12) base += (low - base) * (frames < 30 ? .2 : .02);
+      const over = low - base;
+      const level = Math.max(0, Math.min(1, over / 60, rms * 6));
+      blowBtn.style.setProperty('--lvl', level.toFixed(2));
+      $('#cake').style.setProperty('--wind', Math.min(1, level * 1.4).toFixed(2));
+      const blowing = frames > 30 && ((over > 28 && low > 70) || rms > .12);
+      hot = blowing ? hot + 1 : Math.max(0, hot - 2);
       if (cool > 0) cool--;
-      else if (loud > 5) { blowOut([...document.querySelectorAll('.candle:not(.out)')][0]); loud = 0; cool = 22; }
-      if (micStream) micRaf = requestAnimationFrame(loop);
+      else if (hot >= 6) { blowOut([...document.querySelectorAll('.candle:not(.out)')][0]); hot = 0; cool = 30; }
+      micRaf = requestAnimationFrame(loop);
     };
     loop();
-  } catch (e) { btn.textContent = 'mic said no 😭 tapping works tho'; }
+  } catch (e) {
+    micStream = null;
+    blowBtn.textContent = e && e.name === 'NotAllowedError' ? 'mic blocked 😭 allow it in settings, or just tap' : 'mic didn\'t work 😭 tapping works tho';
+  }
 });
 
 // ---------- Easter egg ----------
