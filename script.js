@@ -392,7 +392,7 @@ const FAV_TILES = [
       <div class="swatches"><div class="sw" style="--c:#bcd7ee"><b>Pastel blue</b><small>#BCD7EE</small></div>
       <div class="sw" style="--c:#f2b84b"><b>Amber</b><small>#F2B84B</small></div></div>` },
   { cls: 'f-song', label: 'Song', note: 'the Ghajini one', html: `
-      <div class="vinyl" data-audio="guz"><div class="vinyl-disc"></div><div class="vinyl-sleeve"><span>Guzarish</span></div></div>
+      <div class="vinyl" data-audio="guz"><div class="vinyl-disc"></div><div class="vinyl-sleeve"><img src="assets/guzarish.jpg" alt="Guzarish cover" onload="this.parentNode.classList.add('has-cover')" onerror="this.remove()"><span>Guzarish</span></div></div>
       <div class="mini"><span class="mini-t"><b>Guzarish</b><small>Ghajini</small></span>${PBTN('guz', 'sm')}</div>
       <span class="ptime" data-audio="guz"></span>` },
   { cls: 'f-ice', label: 'Ice cream', note: 'and Arun\'s Oreo donut. Oct 4.', html: `
