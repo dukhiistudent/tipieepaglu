@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#f6e7c8">
+<title>Happy 17th, Miss Allrounder 🐈‍⬛</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Archivo+Black&family=Caveat:wght@500;700&family=Nunito:wght@400;600;800&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="wrapped.css">
+</head>
+<body>
+
+<!-- ============ GATE ============ -->
+<div id="gate" class="gate">
+  <div class="gate-inner">
+    <svg class="cat cat-gate" viewBox="0 0 120 120" aria-hidden="true"><use href="#cat"/></svg>
+    <p class="gate-small">A parcel just arrived 📦</p>
+    <h1 class="gate-title">For <span>Miss Allrounder</span></h1>
+    <p class="gate-from">from: a digital kiddo 🐈‍⬛</p>
+    <button id="openBtn" class="btn">Open it 🎀</button>
+    <p class="gate-hint">(sound on, if your wifi allows it 😭)</p>
+  </div>
+</div>
+
+<button id="musicBtn" class="music-btn" hidden aria-label="Music">♪</button>
+<div id="nowPlaying" class="now-pill" aria-hidden="true"><i></i><i></i><i></i><span><b>Symphonia IX</b> · Current Joys</span></div>
+<audio id="bgm" src="assets/song.mp3" loop preload="none"></audio>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <svg class="mandala" viewBox="0 0 200 200" aria-hidden="true"><use href="#mandala"/></svg>
+  <div class="hero-photo">
+    <img src="assets/her-smile.jpg" alt="Tripti">
+  </div>
+  <p class="eyebrow">14 December · 17 now</p>
+  <h1 class="hero-title">Happy Birthday,<br><em>Miss Allrounder</em></h1>
+  <p class="hero-sub">Today's yours. The other 364 are too ngl, today's just official 😋🐈‍⬛</p>
+  <div class="scroll-hint">scroll down ↓</div>
+</section>
+
+<!-- ============ RESUME ============ -->
+<section class="sec reveal" id="resume">
+  <p class="eyebrow">Official document</p>
+  <h2>Miss Allrounder's Resume</h2>
+  <p class="lead">You told me everything you are once. I just finished the list. Tap any role.</p>
+  <div class="resume-card">
+    <div class="resume-head">
+      <img src="assets/her-saree.jpg" alt="">
+      <div>
+        <div class="resume-name">Miss Allrounder</div>
+        <div class="resume-meta">Age: 17 · Status: Slay queen · Wifi: never works</div>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="chip-note" id="chipNote">👆 Tap one</div>
+    <div class="stamp">VERIFIED<br><small>by twin</small></div>
+  </div>
+</section>
+
+<!-- ============ FAVOURITES ============ -->
+<section class="sec reveal" id="favs">
+  <p class="eyebrow">"I remember everything 😋 about you"</p>
+  <h2>Proof I remember</h2>
+  <p class="lead">Asked in Feb, you answered in April. Yes, I waited 😔☝🏻 Tap around.</p>
+  <div class="fav-grid" id="favGrid"></div>
+</section>
+
+<!-- ============ TIMELINE ============ -->
+<section class="sec reveal" id="story">
+  <p class="eyebrow">The story so far</p>
+  <h2>From Topper ji to Twin</h2>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<!-- ============ WRAPPED ============ -->
+<section class="sec reveal" id="wrapped">
+  <p class="eyebrow">My year in sound</p>
+  <h2>My 2026 Wrapped</h2>
+  <p class="lead">My most played this year. Not one of them is on Spotify 😔🐈‍⬛</p>
+  <button class="wrap-cover" id="wrapPlay" aria-label="Play my 2026 Wrapped">
+    <span class="wc-shape s1"></span><span class="wc-shape s2"></span><span class="wc-shape s3"></span>
+    <span class="wc-year">2026</span>
+    <span class="wc-title">Wrapped</span>
+    <span class="wc-play">▶ Play it</span>
+  </button>
+  <h3 class="tl-head">Top 5 songs</h3>
+  <div class="tracklist" id="tracklist"></div>
+</section>
+
+<!-- ============ PHOTOS ============ -->
+<section class="sec reveal" id="photos">
+  <p class="eyebrow">"Getting ready just to click my own pics" 💅</p>
+  <h2>Photo dump</h2>
+  <p class="lead">The hobby, appreciated.</p>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<!-- ============ ICE CREAM ============ -->
+<section class="sec reveal" id="icecream">
+  <p class="eyebrow">Arun ice cream counter, v2</p>
+  <h2>Place your order</h2>
+  <p class="lead">Oct 4 I got every single flavour. Doing it again. Pick a scoop.</p>
+  <div class="counter">
+    <div class="cone-wrap">
+      <div class="scoops" id="scoops"></div>
+      <div class="cone"></div>
+    </div>
+    <div class="flavours" id="flavours"></div>
+  </div>
+  <p class="scoop-note" id="scoopNote">&nbsp;</p>
+</section>
+
+<!-- ============ BOOKSHELF ============ -->
+<section class="sec reveal" id="shelf">
+  <p class="eyebrow">Your shelf</p>
+  <h2>Books you've read</h2>
+  <p class="lead">Pull any book out.</p>
+  <div class="shelf" id="books"></div>
+  <p class="book-note" id="bookNote">&nbsp;</p>
+</section>
+
+<!-- ============ MEMES ============ -->
+<section class="sec reveal" id="memes">
+  <p class="eyebrow">Promised on Aug 1: "be ready for the memes on your b'day"</p>
+  <h2>A promise is a promise 🤠🦯</h2>
+  <div class="memes" id="memeGrid"></div>
+</section>
+
+<!-- ============ CAT ============ -->
+<section class="sec reveal" id="catcorner">
+  <p class="eyebrow">Special guest</p>
+  <h2>The cat, finally 🐈‍⬛</h2>
+  <p class="lead">Two years of "I want a cat", "mumma doesn't allow pets"… and then this November. Go on, pet it.</p>
+  <button class="pet-cat" id="petCat" aria-label="Pet the cat">
+    <svg class="cat cat-big" viewBox="0 0 120 120" aria-hidden="true"><use href="#cat"/></svg>
+  </button>
+  <p class="pet-note" id="petNote">pets: 0</p>
+</section>
+
+<!-- ============ CAKE ============ -->
+<section class="sec reveal" id="cake">
+  <p class="eyebrow">17 candles felt like a lot. Here, 5 😋</p>
+  <h2>Make a wish</h2>
+  <p class="lead">Tap each candle to blow it out. Eyes closed, wish locked.</p>
+  <div class="cake">
+    <div class="candles" id="candles"></div>
+    <div class="cake-top"></div>
+    <div class="cake-body"><span>Happy 17th</span></div>
+    <div class="plate"></div>
+  </div>
+  <p class="wish" id="wish" hidden>Wish done ✨ don't tell anyone. Not even me. (You can tell me tho 😋)</p>
+</section>
+
+<!-- ============ LETTER ============ -->
+<section class="sec reveal" id="letter">
+  <p class="eyebrow">A letter, accidentally, between the memes</p>
+  <div class="letter">
+    <img class="letter-photo" src="assets/her-red.jpg" alt="">
+    <p>Happy birthday, Miss Allrounder 🐈‍⬛</p>
+    <p>Lemme say this first. This site was supposed to be just memes. The letter happened by accident 😔🙏</p>
+    <p>17. Feels like yesterday you texted "topper ji" and wished me before anyone else. I said "best birthday gift ever" that day. Still is.</p>
+    <p>You know what you are? You're the one who fixes everyone else's mood even when your own health is acting up. Who finds a raag for someone's migraine. Who says "good night 🌞" with a sun, at night. Who says "I have very few friends but I stay loyal to them", and actually does. I'm a witness.</p>
+    <p>I was never this good at friendship. You taught me. Without saying a word.</p>
+    <p>All I want for you this year: knees stay fine, wifi actually works (asking for too much ik 😭), the cat stays as obsessed with you as you always wanted, and Guzarish never leaves your playlist.</p>
+    <p>And stay exactly how you are. Just maybe fewer mood swings 😋</p>
+    <p>There's one line. I said it once last year and you said it made you smile so hard. That smile is all I wanted:</p>
+    <p class="sanskrit">मह्यम् त्वं अतीव रोचते</p>
+    <p class="aside">(Don't google it. Or do. Your call 🤠🦯)</p>
+    <p class="sign">— Your digital kiddo,<br>twin, bandar, everything</p>
+  </div>
+</section>
+
+<!-- ============ PROMISES ============ -->
+<section class="sec reveal" id="promises">
+  <p class="eyebrow">Pending tasks</p>
+  <h2>What's still left</h2>
+  <ul class="promises">
+    <li><span class="stk" data-stk="ghungroo"><img src="assets/stickers/ghungroo.webp" alt="" draggable="false" onerror="if(!this.dataset.t){this.dataset.t=1;this.src=this.src.replace(/.webp$/,'.png')}else{this.parentNode.classList.add('fb');this.remove()}"><em>🔔</em></span><div><b>Bharatanatyam.</b> "I'll learn it first, then teach you." 1–2 years. Didn't forget.</div></li>
+    <li><span class="stk" data-stk="kinderjoy"><img src="assets/stickers/kinderjoy.webp" alt="" draggable="false" onerror="if(!this.dataset.t){this.dataset.t=1;this.src=this.src.replace(/.webp$/,'.png')}else{this.parentNode.classList.add('fb');this.remove()}"><em>🥚</em></span><div><b>Kinder Joy.</b> You still owe me one. Consider this site the interest.</div></li>
+    <li><span class="stk" data-stk="icecream"><img src="assets/stickers/icecream.webp" alt="" draggable="false" onerror="if(!this.dataset.t){this.dataset.t=1;this.src=this.src.replace(/.webp$/,'.png')}else{this.parentNode.classList.add('fb');this.remove()}"><em>🍦</em></span><div><b>Ice cream round 2.</b> Oreo and butterscotch this time.</div></li>
+    <li><span class="stk" data-stk="books"><img src="assets/stickers/books.webp" alt="" draggable="false" onerror="if(!this.dataset.t){this.dataset.t=1;this.src=this.src.replace(/.webp$/,'.png')}else{this.parentNode.classList.add('fb');this.remove()}"><em>📚</em></span><div><b>Next book.</b> You name it, I'll bring it.</div></li>
+  </ul>
+</section>
+
+<footer class="end">
+  <p class="end-big">Good night 🌞</p>
+  <p class="end-small">(for you, even the night gets a sun)</p>
+  <button class="tiny-cat" id="tinyCat" aria-label="psst">
+    <svg class="cat" viewBox="0 0 120 120" aria-hidden="true"><use href="#cat"/></svg>
+  </button>
+  <p class="psst" id="psst" hidden></p>
+</footer>
+
+</main>
+
+<!-- ============ WRAPPED STORY (full screen) ============ -->
+<div class="story" id="storyView" hidden>
+  <div class="bars" id="bars"></div>
+  <button class="story-x" id="storyX" aria-label="Close">✕</button>
+  <div class="slides" id="slides"></div>
+</div>
+
+<div id="fx" aria-hidden="true"></div>
+
+<!-- ============ SVG SYMBOLS ============ -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="cat" viewBox="0 0 120 120">
+      <path class="cat-tail" d="M84 96 C108 92 112 70 100 62" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+      <ellipse cx="62" cy="88" rx="28" ry="24" fill="currentColor"/>
+      <circle cx="58" cy="52" r="24" fill="currentColor"/>
+      <path d="M38 40 L36 18 L54 32 Z M78 40 L80 18 L62 32 Z" fill="currentColor"/>
+      <ellipse class="cat-eye" cx="49" cy="52" rx="4" ry="5" fill="#f2b84b"/>
+      <ellipse class="cat-eye" cx="67" cy="52" rx="4" ry="5" fill="#f2b84b"/>
+      <path d="M55 60 L58 63 L61 60" fill="none" stroke="#f7c9c0" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="48" cy="108" rx="8" ry="5" fill="currentColor"/>
+      <ellipse cx="72" cy="108" rx="8" ry="5" fill="currentColor"/>
+    </symbol>
+    <symbol id="mandala" viewBox="0 0 200 200">
+      <g fill="none" stroke="currentColor" stroke-width="1">
+        <circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="46"/><circle cx="100" cy="100" r="92"/>
+        <g id="petal"><path d="M100 54 C112 34 112 20 100 8 C88 20 88 34 100 54Z"/><circle cx="100" cy="62" r="3"/></g>
+        <use href="#petal" transform="rotate(30 100 100)"/><use href="#petal" transform="rotate(60 100 100)"/>
+        <use href="#petal" transform="rotate(90 100 100)"/><use href="#petal" transform="rotate(120 100 100)"/>
+        <use href="#petal" transform="rotate(150 100 100)"/><use href="#petal" transform="rotate(180 100 100)"/>
+        <use href="#petal" transform="rotate(210 100 100)"/><use href="#petal" transform="rotate(240 100 100)"/>
+        <use href="#petal" transform="rotate(270 100 100)"/><use href="#petal" transform="rotate(300 100 100)"/>
+        <use href="#petal" transform="rotate(330 100 100)"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<script src="script.js"></script>
+<script src="wrapped.js"></script>
+</body>
+</html>
