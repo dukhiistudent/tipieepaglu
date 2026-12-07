@@ -48,7 +48,7 @@ const STORY = [
 const FLAVOURS = [
   ['Chocolate', '#6b3f2a', 'May this year be just as rich. Money wise and every other wise 😋'],
   ['Butterscotch', '#e6a94a', 'Knees stay fine, dancing never stops 💃'],
-  ['Oreo', '#3a3a3a', 'The Oct 4 flavour. Remember that day? I do 🐈‍⬛'],
+  ['Oreo donut', '#5a3a2a', 'Not even ice cream. A donut. Arun\'s. The Oct 4 one. See? I remember 🐈‍⬛', 'donut'],
   ['Pastel blue (secret)', '#a8cbe8', 'Secret flavour: every time you laugh, my day gets made. That\'s it.'],
 ];
 
@@ -63,7 +63,7 @@ const BOOKS = [
 
 const MEMES = [
   { top: 'Her house wifi', img: STK('phone', '📱', 'md').repeat(3), cap: '5 phones, 6 don\'t work', foot: 'source: you, 8 Sep' },
-  { split: [['😌', 'Me: "Good night 🛌🏻"'], ['🌞', 'Her, at 11 PM: "Good night 🌞"']], top: 'Physics doesn\'t apply to her', foot: 'sun at night. every single time.' },
+  { split: [['😌', 'Me: "Good night 🛌🏻"'], ['🌳', 'Her, at 11 PM: "Subhra🌳"']], top: 'Hindi + emoji = her', foot: 'shubh-ra-TREE. every single night.' },
   { top: 'Boards plan B', img: STK('bhangra', '🕺', 'md') + STK('exam', '📝', 'md'), cap: 'nothing works? bhangra', foot: 'paper: passed. bhangra: pending.' },
   { split: [['🙂', '"I recognise people really fast"'], ['💀', 'called me "digital kiddo" for a whole year']], top: 'Who am I?', foot: 'twin now tho. got promoted.' },
   { top: 'Me, for 2 years', img: STK('waiting', '🧍‍♂️', 'md') + STK('cat', '🐈‍⬛', 'md'), cap: 'hearing "I want a cat"', foot: 'Nov 2026: mission complete' },
@@ -73,7 +73,7 @@ const MEMES = [
 const PET_LINES = [
   'purrr… 🐈‍⬛', 'Happy kitty', 'Keep going, it\'s getting obsessed',
   'Finally someone obsessed with you ✨', 'Well. One more. Apart from the cat 😔🥀',
-  'purrrrrrrrr', 'Tell it "good night 🌞" too', 'Cat says "this girl is the best". Agreed.',
+  'purrrrrrrrr', 'Tell it "Subhra🌳" too', 'Cat says "this girl is the best". Agreed.',
 ];
 
 const PSST = [
@@ -104,18 +104,59 @@ const centerOf = e => { const r = e.getBoundingClientRect(); return [r.left + r.
 // ---------- Gate + music ----------
 document.body.classList.add('locked');
 const bgm = $('#bgm'), musicBtn = $('#musicBtn');
-let hasSong = false;
-bgm.preload = 'metadata';
-bgm.addEventListener('loadedmetadata', () => { hasSong = true; });
+// start buffering the song while she's still on the gate, so it starts right away
+bgm.preload = 'auto'; try { bgm.load(); } catch (e) {}
+
+// ---------- Sound effects (synthesised, no files) ----------
+let AC = null, sfxBus = null;
+function audioCtx() {
+  if (!AC) {
+    try { AC = new (window.AudioContext || window.webkitAudioContext)(); sfxBus = AC.createGain(); sfxBus.gain.value = .55; sfxBus.connect(AC.destination); }
+    catch (e) { AC = null; }
+  }
+  if (AC && AC.state === 'suspended') AC.resume();
+  return AC;
+}
+function tone(f, dur, type = 'sine', vol = .2, to = null, delay = 0) {
+  if (!audioCtx()) return;
+  const t = AC.currentTime + delay, o = AC.createOscillator(), g = AC.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t);
+  if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g); g.connect(sfxBus); o.start(t); o.stop(t + dur + .05);
+}
+function noise(dur, vol = .2, freq = 1200, q = .8, delay = 0, to = null) {
+  if (!audioCtx()) return;
+  const t = AC.currentTime + delay, n = Math.floor(AC.sampleRate * dur), buf = AC.createBuffer(1, n, AC.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+  const src = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
+  src.buffer = buf; f.type = 'bandpass'; f.Q.value = q; f.frequency.setValueAtTime(freq, t);
+  if (to) f.frequency.exponentialRampToValueAtTime(to, t + dur);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  src.connect(f); f.connect(g); g.connect(sfxBus); src.start(t); src.stop(t + dur + .05);
+}
+const SFX = {
+  pop: () => tone(520, .09, 'triangle', .16, 900),
+  tap: () => tone(760, .05, 'sine', .08, 520),
+  plop: () => tone(320, .13, 'sine', .25, 110),
+  boing: () => tone(170, .32, 'sine', .25, 560),
+  sparkle: () => [0, 7, 12, 19, 24].forEach((st, i) => tone(880 * 2 ** (st / 12), .28, 'triangle', .06, null, i * .055)),
+  chime: () => [0, 4, 7, 12].forEach((st, i) => tone(660 * 2 ** (st / 12), .5, 'sine', .1, null, i * .08)),
+  whoosh: () => noise(.32, .22, 380, .7, 0, 2600),
+  paper: () => noise(.16, .14, 3200, .5),
+  blow: () => noise(.55, .32, 1100, .35, 0, 260),
+  flip: () => { noise(.12, .16, 1900, .6); tone(420, .1, 'sine', .07, 720, .05); },
+  shutter: () => { noise(.045, .35, 4200, .6); noise(.07, .3, 2400, .6, .08); },
+  purr: () => { for (let i = 0; i < 7; i++) noise(.08, .16, 110, 1.4, i * .1); },
+  tick: () => tone(1250, .03, 'square', .025),
+  tada: () => { [0, 4, 7, 12, 16].forEach((st, i) => tone(523 * 2 ** (st / 12), .38, 'triangle', .12, null, i * .07)); noise(.7, .08, 5200, .3, .35); },
+};
 
 $('#openBtn').addEventListener('click', e => {
+  audioCtx(); SFX.sparkle();
   burst(e.clientX, e.clientY, ['🎀', '💛', '💙', '✨'], 22);
   $('#gate').classList.add('gone');
   document.body.classList.remove('locked');
-});
-musicBtn.addEventListener('click', () => {
-  if (bgm.paused) { bgm.volume = 0.55; bgm.play(); musicBtn.classList.add('playing'); }
-  else { bgm.pause(); musicBtn.classList.remove('playing'); }
 });
 
 // ---------- Resume ----------
@@ -123,6 +164,7 @@ const chips = $('#chips'), chipNote = $('#chipNote');
 ROLES.forEach(([name, note]) => {
   const c = el('button', 'chip', esc(name));
   c.addEventListener('click', () => {
+    SFX.pop();
     chips.querySelectorAll('.chip').forEach(x => x.classList.remove('on'));
     c.classList.add('on'); chipNote.textContent = note;
   });
@@ -141,13 +183,16 @@ STORY.forEach(s => {
 
 // ---------- Ice cream ----------
 const scoops = $('#scoops');
-FLAVOURS.forEach(([name, col, msg]) => {
+FLAVOURS.forEach(([name, col, msg, stk]) => {
   const b = el('button', 'flav', `<i style="background:${col}"></i>${esc(name)}`);
   b.addEventListener('click', () => {
-    if (scoops.children.length >= 4) scoops.innerHTML = '';
-    const s = el('div', 'scoop'); s.style.background = col; scoops.appendChild(s);
+    if (scoops.children.length >= 4 || scoops.querySelector('.donut')) scoops.innerHTML = '';
+    let s;
+    if (stk) { scoops.innerHTML = ''; s = el('div', 'scoop donut', STK(stk, '🍩', 'xl')); SFX.boing(); }
+    else { s = el('div', 'scoop'); s.style.background = col; SFX.plop(); }
+    scoops.appendChild(s);
     $('#scoopNote').textContent = msg;
-    burst(...centerOf(s), ['🍦', '✨'], 6);
+    burst(...centerOf(s), stk ? ['🍩', '✨'] : ['🍦', '✨'], 6);
   });
   $('#flavours').appendChild(b);
 });
@@ -158,6 +203,7 @@ BOOKS.forEach(([title, col, h, msg]) => {
   if (col) b.style.background = col;
   b.style.height = h + 'px';
   b.addEventListener('click', () => {
+    SFX.paper();
     document.querySelectorAll('.book').forEach(x => x.classList.remove('out'));
     b.classList.add('out'); $('#bookNote').textContent = msg;
   });
@@ -176,28 +222,62 @@ MEMES.forEach((m, mi) => {
 // ---------- Cat ----------
 let pets = 0;
 $('#petCat').addEventListener('click', e => {
-  pets++;
+  pets++; pets % 3 === 1 ? SFX.purr() : SFX.pop();
   const c = $('#petCat'); c.classList.remove('purr'); void c.offsetWidth; c.classList.add('purr');
   $('#petNote').innerHTML = `pets: ${pets}<br>${esc(PET_LINES[(pets - 1) % PET_LINES.length])}`;
   burst(e.clientX || centerOf(c)[0], e.clientY || centerOf(c)[1], ['💛', '🐾', '💙'], 8);
 });
 
-// ---------- Candles ----------
-const CANDLE_COUNT = 5;
+// ---------- Candles: 5 big ones, each its own colour ----------
+const CANDLE_COLS = ['#f4a7b9', '#f2b84b', '#8fb8dc', '#b9a8ec', '#8fd1a6'];
+const CANDLE_COUNT = CANDLE_COLS.length;
 let lit = CANDLE_COUNT;
-for (let i = 0; i < CANDLE_COUNT; i++) {
-  const c = el('div', 'candle'); const b = el('button'); b.setAttribute('aria-label', 'candle');
-  b.addEventListener('click', e => {
-    if (c.classList.contains('out')) return;
-    c.classList.add('out'); lit--;
-    if (lit === 0) {
-      $('#wish').hidden = false;
+const candleLeft = $('#candleLeft');
+function paintLeft() { candleLeft.textContent = lit ? `${lit} left${lit === CANDLE_COUNT ? ' · tap the flames' : ''}` : 'all out 🎉'; }
+function blowOut(c) {
+  if (!c || c.classList.contains('out')) return;
+  c.classList.add('out'); lit--; SFX.blow(); paintLeft();
+  if (lit === 0) {
+    stopMic();
+    setTimeout(() => {
+      $('#wish').hidden = false; SFX.tada();
       const [x, y] = centerOf($('.cake'));
       burst(x, y, ['🎉', '💛', '💙', '✨', '🐈‍⬛', '🎂'], 40);
-    }
-  });
-  c.appendChild(b); $('#candles').appendChild(c);
+    }, 450);
+  }
 }
+CANDLE_COLS.forEach((col, i) => {
+  const c = el('div', 'candle'); c.style.setProperty('--cc', col); c.style.setProperty('--d', (i * -.13) + 's');
+  const b = el('button'); b.setAttribute('aria-label', 'candle ' + (i + 1));
+  b.addEventListener('click', () => blowOut(c));
+  c.appendChild(b); $('#candles').appendChild(c);
+});
+paintLeft();
+// optional: actually blow into the phone mic
+let micStream = null, micRaf = 0;
+function stopMic() { cancelAnimationFrame(micRaf); if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; } $('#blowBtn').classList.remove('on'); }
+$('#blowBtn').addEventListener('click', async () => {
+  const btn = $('#blowBtn');
+  if (micStream) { stopMic(); btn.textContent = '🎤 or actually blow into your phone'; return; }
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const an = audioCtx().createAnalyser(); an.fftSize = 512;
+    AC.createMediaStreamSource(micStream).connect(an);
+    const buf = new Uint8Array(an.fftSize); let loud = 0, cool = 0;
+    btn.classList.add('on'); btn.textContent = '🌬️ blow now… (tap to stop)';
+    const loop = () => {
+      an.getByteTimeDomainData(buf);
+      let sum = 0; for (const v of buf) sum += ((v - 128) / 128) ** 2;
+      const rms = Math.sqrt(sum / buf.length);
+      $('#cake').style.setProperty('--wind', Math.min(1, rms * 4).toFixed(2));
+      loud = rms > .18 ? loud + 1 : 0;
+      if (cool > 0) cool--;
+      else if (loud > 5) { blowOut([...document.querySelectorAll('.candle:not(.out)')][0]); loud = 0; cool = 22; }
+      if (micStream) micRaf = requestAnimationFrame(loop);
+    };
+    loop();
+  } catch (e) { btn.textContent = 'mic said no 😭 tapping works tho'; }
+});
 
 // ---------- Easter egg ----------
 let psst = 0;
@@ -232,12 +312,34 @@ const PHOTOS = [
   { src: 'assets/photos/6.jpg', cap: '' },
 ];
 
-// ---------- Shared audio player (voice notes + Guzarish) ----------
-const player = new Audio(); player.preload = 'none';
-const AUDIO = {};                                    // key -> src
-TRACKS.forEach((t, i) => AUDIO['t' + i] = t.src);
-AUDIO.guz = 'assets/guzarish.mp3';
+// ---------- Audio: one element per song (voice notes + Guzarish) ----------
+const SRC = {};                                      // key -> file
+TRACKS.forEach((t, i) => SRC['t' + i] = t.src);
+SRC.guz = 'assets/guzarish.mp3';
+const AUDIO = {};                                    // key -> Audio
 let nowKey = null, nowIdx = -1;
+const curEl = () => nowKey ? AUDIO[nowKey] : null;
+// small facade so wrapped.js can ask "is something playing?" / pause it
+const player = { get paused() { const a = curEl(); return !a || a.paused; }, pause() { const a = curEl(); if (a) a.pause(); } };
+function audioFor(key, preload = 'metadata') {
+  let a = AUDIO[key];
+  if (!a) {
+    a = new Audio(); a.preload = preload; a.src = SRC[key]; AUDIO[key] = a;
+    const nodes = sel => document.querySelectorAll(`${sel}[data-audio="${key}"]`);
+    a.addEventListener('play', () => { syncAudioUI(); duckBgm(true); });
+    ['pause', 'ended'].forEach(ev => a.addEventListener(ev, () => { syncAudioUI(); nodes('').forEach(n => n.classList.remove('buffering')); if (!Object.values(AUDIO).some(x => !x.paused)) duckBgm(false); }));
+    a.addEventListener('ended', () => { nodes('').forEach(n => n.querySelectorAll('.ring').forEach(r => r.style.strokeDashoffset = 100)); });
+    a.addEventListener('waiting', () => nodes('').forEach(n => n.classList.add('buffering')));
+    a.addEventListener('playing', () => nodes('').forEach(n => n.classList.remove('buffering')));
+    a.addEventListener('timeupdate', () => {
+      const p = a.duration ? a.currentTime / a.duration : 0;
+      document.querySelectorAll(`[data-audio="${key}"] .ring`).forEach(r => r.style.strokeDashoffset = 100 - p * 100);
+      nodes('.ptime').forEach(t => t.textContent = `${fmt(a.currentTime)} / ${fmt(a.duration)}`);
+    });
+    a.addEventListener('error', () => nodes('.ptime').forEach(t => t.textContent = 'file missing 😔'));
+  } else if (preload === 'auto' && a.preload !== 'auto') { a.preload = 'auto'; }
+  return a;
+}
 const ICON_PLAY = '<path d="M18 14.5 L34 24 L18 33.5Z"/>';
 const ICON_PAUSE = '<rect x="16" y="14" width="5.5" height="20" rx="2"/><rect x="26.5" y="14" width="5.5" height="20" rx="2"/>';
 // big round button with a progress ring
@@ -250,30 +352,23 @@ const WAVE = (key, n = 28) => `<span class="wave" data-audio="${key}">${Array.fr
 const fmt = s => isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '0:00';
 
 function playKey(key) {
-  if (nowKey === key && !player.paused) { player.pause(); return; }
-  if (nowKey !== key) { player.src = AUDIO[key]; nowKey = key; nowIdx = key[0] === 't' ? +key.slice(1) : -1; }
-  player.play().catch(() => {});
+  const a = audioFor(key);
+  if (nowKey === key && !a.paused) { a.pause(); return; }
+  if (nowKey && nowKey !== key) AUDIO[nowKey].pause();
+  nowKey = key; nowIdx = key[0] === 't' ? +key.slice(1) : -1;
+  if (a.readyState < 3) document.querySelectorAll(`[data-audio="${key}"]`).forEach(n => n.classList.add('buffering'));
+  a.play().catch(() => {});
+  syncAudioUI();
 }
 const playTrack = i => playKey('t' + i);
 function syncAudioUI() {
   document.querySelectorAll('[data-audio]').forEach(n => {
-    const on = n.dataset.audio === nowKey && !player.paused;
+    const a = AUDIO[n.dataset.audio];
+    const on = !!a && !a.paused;
     n.classList.toggle('playing', on);
     n.classList.toggle('loaded', n.dataset.audio === nowKey);
   });
 }
-['play', 'pause', 'ended'].forEach(ev => player.addEventListener(ev, syncAudioUI));
-player.addEventListener('ended', () => { document.querySelectorAll(`.ring`).forEach(r => r.style.strokeDashoffset = 100); });
-player.addEventListener('timeupdate', () => {
-  if (!nowKey) return;
-  const p = player.duration ? player.currentTime / player.duration : 0;
-  document.querySelectorAll(`[data-audio="${nowKey}"] .ring`).forEach(r => r.style.strokeDashoffset = 100 - p * 100);
-  document.querySelectorAll(`.ptime[data-audio="${nowKey}"]`).forEach(t => t.textContent = `${fmt(player.currentTime)} / ${fmt(player.duration)}`);
-  document.querySelectorAll(`.pbar[data-audio="${nowKey}"] i`).forEach(b => b.style.width = p * 100 + '%');
-});
-player.addEventListener('error', () => {
-  document.querySelectorAll(`.ptime[data-audio="${nowKey}"]`).forEach(t => t.textContent = 'file missing 😔');
-});
 // any element with data-audio (except passive displays) toggles play
 document.addEventListener('click', e => {
   const b = e.target.closest('.pbtn,[data-audio-toggle]'); if (!b) return;
@@ -300,8 +395,8 @@ const FAV_TILES = [
       <div class="vinyl" data-audio="guz"><div class="vinyl-disc"></div><div class="vinyl-sleeve"><span>Guzarish</span></div></div>
       <div class="mini"><span class="mini-t"><b>Guzarish</b><small>Ghajini</small></span>${PBTN('guz', 'sm')}</div>
       <span class="ptime" data-audio="guz"></span>` },
-  { cls: 'f-ice', label: 'Ice cream', note: 'and Oreo, the Oct 4 one', html: `
-      <div class="cones"><div class="cone2" style="--s:#6b3f2a"><i></i><b></b><span>Chocolate</span></div><div class="cone2" style="--s:#e6a94a"><i></i><b></b><span>Butterscotch</span></div><div class="cone2 oreo" style="--s:#f3efe6"><i></i><b></b><span>Oreo</span></div></div>` },
+  { cls: 'f-ice', label: 'Ice cream', note: 'and Arun\'s Oreo donut. Oct 4.', html: `
+      <div class="cones"><div class="cone2" style="--s:#6b3f2a"><i></i><b></b><span>Chocolate</span></div><div class="cone2" style="--s:#e6a94a"><i></i><b></b><span>Butterscotch</span></div><div class="cone2 donut">${STK('donut', '🍩', 'big')}<span>Oreo donut</span></div></div>` },
   { cls: 'f-place wide', label: 'Place', note: 'anywhere lush green & spiritual', html: `
       <div class="scene"><div class="sun"></div><div class="m m3"></div><div class="m m2"></div><div class="temple"></div><div class="m m1"></div><div class="mist"></div>
       </div>` },
@@ -322,53 +417,144 @@ FAV_TILES.forEach(t => {
   $('#favGrid').appendChild(el('div', 'ftile ' + t.cls, `<div class="ft-label">${esc(t.label)}</div>${t.html}<div class="ft-note">${esc(t.note)}</div>`));
 });
 document.querySelectorAll('.selfie').forEach(b => b.addEventListener('click', () => {
+  SFX.shutter();
   b.classList.remove('snap'); void b.offsetWidth; b.classList.add('snap');
 }));
 document.querySelectorAll('.vinyl').forEach(v => v.addEventListener('click', () => playKey('guz')));
 
-// ---------- Photo dump ----------
-$("#gallery").appendChild(el("div", "sticky", "this girl has 13 different personalities 📸"));
-const polIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in-view"); polIO.unobserve(e.target); } }), { threshold: .2 });
-PHOTOS.forEach(p => {
-  const fig = el('figure', 'pol');
-  const img = new Image(); img.loading = 'lazy'; img.alt = p.cap || '';
+// ---------- Photo dump: a messy pile. Swipe the top one away, tap to flip ----------
+const BACKS = [
+  'personality no. 1 of 13',
+  'the getting-ready paid off 💅',
+  'ok this one is my fav. don\'t tell the others',
+  'camera: 📸  her: "one more"',
+  'NGA behaviour, certified',
+  'if this isn\'t a poster idk what is',
+];
+const TAPES = ['#f7c9c0cc', '#bcd7eecc', '#f2b84bbb', '#d9d0f5cc', '#cfe9d6cc'];
+const pile = $('#pile');
+let deck = [], pileSpread = false;
+PHOTOS.forEach((p, i) => {
+  const c = el('div', 'pc');
+  c.style.setProperty('--rot', ((i % 2 ? 1 : -1) * (2 + Math.random() * 6)).toFixed(1) + 'deg');
+  c.style.setProperty('--tape', TAPES[i % TAPES.length]);
+  c.innerHTML = `<div class="pc-in"><div class="pc-face pc-front"><span class="tape"></span><div class="pc-img"></div><div class="pc-cap">${esc(p.cap || '')}</div></div>
+    <div class="pc-face pc-back"><p>${esc(p.back || BACKS[i % BACKS.length])}</p><small>${i + 1} / ${PHOTOS.length}</small></div></div>`;
+  const img = new Image(); img.alt = p.cap || ''; img.draggable = false;
   img.onerror = () => img.replaceWith(el('div', 'ph', '📷<br>photo coming soon'));
-  img.src = p.src;
-  fig.appendChild(img);
-  if (p.cap) fig.appendChild(el('figcaption', '', esc(p.cap)));
-  $('#gallery').appendChild(fig); polIO.observe(fig);
+  img.src = p.src; c.querySelector('.pc-img').appendChild(img);
+  pile.appendChild(c); deck.push(c);
+});
+function layoutPile() {
+  deck.forEach((c, k) => {
+    c.style.zIndex = deck.length - k; c.style.setProperty('--k', Math.min(k, 4));
+    c.classList.toggle('top', k === 0);
+  });
+  const top = deck[0]; if (top && !top.classList.contains('dev')) setTimeout(() => top.classList.add('dev'), 120);
+}
+let seen = 1;
+function paintCount() { $('#pileCount').textContent = `${((seen - 1) % PHOTOS.length) + 1} / ${PHOTOS.length}`; }
+layoutPile(); paintCount();
+let pd = null;
+pile.addEventListener('pointerdown', e => {
+  const c = e.target.closest('.pc'); if (!c) return;
+  audioCtx();
+  if (pileSpread) { pd = { c, x: e.clientX, y: e.clientY, spread: true }; return; }
+  if (c !== deck[0]) return;
+  pd = { c, x: e.clientX, y: e.clientY, t: performance.now() }; c.classList.add('drag');
+  try { pile.setPointerCapture(e.pointerId); } catch (err) {}
+});
+pile.addEventListener('pointermove', e => {
+  if (!pd || pd.spread) return;
+  const dx = e.clientX - pd.x, dy = e.clientY - pd.y;
+  pd.c.style.translate = `${dx}px ${dy}px`; pd.c.style.rotate = (dx / 14).toFixed(1) + 'deg';
+});
+function endPile(e) {
+  if (!pd) return;
+  const { c } = pd, dx = e.clientX - pd.x, dy = e.clientY - pd.y, d = Math.hypot(dx, dy);
+  if (pd.spread) { if (d < 10) { c.classList.toggle('flipped'); SFX.flip(); } pd = null; return; }
+  c.classList.remove('drag');
+  const fast = d / Math.max(1, performance.now() - pd.t) > .6;
+  if (d < 10) { c.style.translate = c.style.rotate = ''; c.classList.toggle('flipped'); SFX.flip(); }
+  else if (d > 90 || (fast && d > 30)) {
+    const k = 900 / Math.max(d, 1);
+    c.classList.add('fling'); c.style.translate = `${dx * k}px ${dy * k}px`; c.style.rotate = (dx > 0 ? 40 : -40) + 'deg'; SFX.whoosh();
+    deck.push(deck.shift()); seen++;
+    setTimeout(() => {
+      c.classList.remove('fling', 'flipped'); c.classList.add('return'); c.style.translate = c.style.rotate = '';
+      layoutPile(); paintCount();
+      setTimeout(() => c.classList.remove('return'), 450);
+    }, 380);
+  } else { c.style.translate = c.style.rotate = ''; }
+  pd = null;
+}
+pile.addEventListener('pointerup', endPile);
+pile.addEventListener('pointercancel', e => { if (pd && !pd.spread) { pd.c.classList.remove('drag'); pd.c.style.translate = pd.c.style.rotate = ''; } pd = null; });
+$('#spreadBtn').addEventListener('click', () => {
+  pileSpread = !pileSpread; SFX.whoosh();
+  pile.classList.toggle('spread', pileSpread);
+  deck.forEach(c => c.classList.add('dev'));
+  $('#spreadBtn').textContent = pileSpread ? '🗂️ stack them back' : '🗂️ spread them all out';
+  $('#pileHint').hidden = pileSpread;
 });
 
-// ---------- Background song: plays throughout, steps aside for voice notes ----------
-// Song: "Symphonia IX" by Current Joys → save your own copy as assets/song.mp3
+// ---------- little extras ----------
+$('.hero-photo').addEventListener('click', e => { SFX.boing(); burst(e.clientX, e.clientY, ['💛', '✨', '🎀', '🐈‍⬛'], 12); });
+$('.stamp').addEventListener('click', e => { SFX.pop(); const s = e.currentTarget; s.classList.remove('thunk'); void s.offsetWidth; s.classList.add('thunk'); });
+// game iframe: keep it as tall as the board needs
+const gameFrame = $('#gameFrame');
+function fitGame() { if (gameFrame) gameFrame.style.height = Math.round(Math.min(gameFrame.clientWidth * .96, 560) + 118) + 'px'; }
+fitGame(); addEventListener('resize', fitGame);
+
+// ---------- Background song: plays throughout, ducks under voice notes / Guzarish ----------
+// Song: "Symphonia IX" by Current Joys → assets/song.mp3
 const nowPill = $('#nowPlaying');
-let bgmYielded = false, fadeRaf = 0;
-function fadeBgm(to, ms = 600, then) {
+const BGM_VOL = .55, DUCK_VOL = .12;
+let bgmGain = null, fadeRaf = 0, ducked = false, userMuted = false;
+// On the hosted site the song goes through Web Audio so its volume can change on iPhones too
+function routeBgm() {
+  if (bgmGain || !/^https?:$/.test(location.protocol) || !audioCtx()) return;
+  try { const src = AC.createMediaElementSource(bgm); bgmGain = AC.createGain(); bgmGain.gain.value = 0; src.connect(bgmGain); bgmGain.connect(AC.destination); bgm.volume = 1; }
+  catch (e) { bgmGain = null; }
+}
+function bgmTo(v, ms = 600, then) {
+  if (bgmGain) {
+    const t = AC.currentTime, g = bgmGain.gain;
+    g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(v, t + ms / 1000);
+    if (then) setTimeout(then, ms);
+    return;
+  }
   cancelAnimationFrame(fadeRaf);
   const from = bgm.volume, t0 = performance.now();
-  const step = t => { const p = Math.min(1, (t - t0) / ms); bgm.volume = from + (to - from) * p; if (p < 1) fadeRaf = requestAnimationFrame(step); else then && then(); };
+  const step = t => { const p = Math.min(1, (t - t0) / ms); bgm.volume = from + (v - from) * p; if (p < 1) fadeRaf = requestAnimationFrame(step); else then && then(); };
   fadeRaf = requestAnimationFrame(step);
 }
+const bgmLevel = () => ducked ? DUCK_VOL : BGM_VOL;
+function duckBgm(on) { ducked = on; if (!bgm.paused) bgmTo(bgmLevel(), on ? 350 : 1000); }
+function showPill(ms) { nowPill.classList.add('show'); clearTimeout(showPill.t); showPill.t = setTimeout(() => nowPill.classList.remove('show'), ms); }
 function startBgm() {
-  bgm.volume = 0;
+  routeBgm();
+  if (!bgmGain) bgm.volume = .08;
   bgm.play().then(() => {
-    musicBtn.hidden = false; musicBtn.classList.add('playing'); fadeBgm(0.55, 1500);
-    nowPill.classList.add('show'); setTimeout(() => nowPill.classList.remove('show'), 5000);
-  }).catch(() => {});
+    musicBtn.hidden = false; musicBtn.classList.add('playing'); bgmTo(bgmLevel(), 500);
+    showPill(5000);
+    // warm up Guzarish + the #1 voice note so they start instantly later
+    setTimeout(() => { audioFor('guz', 'auto'); audioFor('t0', 'auto'); TRACKS.forEach((_, i) => audioFor('t' + i)); }, 2500);
+  }).catch(() => { musicBtn.hidden = false; });
 }
-// replace the simple start in the gate with the fading one
 $('#openBtn').addEventListener('click', startBgm);
 musicBtn.addEventListener('click', () => {
-  nowPill.classList.add('show'); setTimeout(() => nowPill.classList.remove('show'), 3000);
+  audioCtx();
+  if (bgm.paused) {
+    userMuted = false; routeBgm();
+    bgm.play().then(() => { musicBtn.classList.add('playing'); bgmTo(bgmLevel(), 500); showPill(3000); }).catch(() => {});
+  } else {
+    userMuted = true; musicBtn.classList.remove('playing');
+    bgmTo(0, 300, () => bgm.pause());
+  }
 });
-player.addEventListener('play', () => {
-  if (!bgm.paused) { bgmYielded = true; fadeBgm(0, 400, () => bgm.pause()); musicBtn.classList.remove('playing'); }
-});
-['pause', 'ended'].forEach(ev => player.addEventListener(ev, () => {
-  if (bgmYielded) { bgmYielded = false; bgm.play().then(() => { musicBtn.classList.add('playing'); fadeBgm(0.55, 1200); }).catch(() => {}); }
-}));
 let bgmHidden = false;
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { if (!bgm.paused) { bgmHidden = true; bgm.pause(); } if (!player.paused) player.pause(); }
-  else if (bgmHidden) { bgmHidden = false; bgm.play().catch(() => {}); }
+  else if (bgmHidden) { bgmHidden = false; audioCtx(); bgm.play().catch(() => {}); }
 });

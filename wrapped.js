@@ -17,7 +17,7 @@
   const SLIDES = [
     { cls: 'w-buckle', dur: 3800, html: `${aur('top')}${aur('bot')}
       ${floatStk('cat-wave', '🐈‍⬛', 'left:10%;top:26%', .6)}${floatStk('sparkle', '✨', 'right:12%;bottom:27%', .8, 'sm')}
-      <h3>${W('Buckle up,')}${W('<em>Miss Allrounder</em>', .25)}</h3>` },
+      <h3>${W('Buckle up,')}${W('<em>NGA</em>', .25)}</h3>` },
 
     { cls: 'w-orb', dur: 5500, html: `${aur('top', 'cool')}${aur('bot', 'cool')}
       <div class="orb"><div class="orb-in">
@@ -104,7 +104,7 @@
           <div><small>Minutes</small><b>${MINUTES.toLocaleString('en-IN')}</b></div>
           <div><small>Top Genre</small><b>Classical + chaos</b></div>
         </div>
-        <div class="sum-foot">happy 17th, Miss Allrounder</div>
+        <div class="sum-foot">happy 17th, NGA · from Soilesh-The baddie</div>
       </div>
       <div class="sum-btns fade" style="animation-delay:.9s"><button data-act="replay" class="ghost">↺ Replay</button><button data-act="close">Back to the site</button></div>` },
   ];
@@ -119,7 +119,7 @@
   // trading card: flip on tap once it's out, tilt with finger
   const tc = box.querySelector('.tcard');
   let readyT = 0;
-  tc.addEventListener('click', e => { e.stopPropagation(); if (tc.classList.contains('ready')) tc.classList.toggle('flipped'); });
+  tc.addEventListener('click', e => { e.stopPropagation(); if (tc.classList.contains('ready')) { tc.classList.toggle('flipped'); SFX.flip(); } });
   box.querySelector('.tc-wrap').addEventListener('pointermove', e => {
     const r = tc.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
@@ -140,14 +140,16 @@
     if (i < 0) i = 0;
     if (i >= SLIDES.length) return close();
     if (!player.paused && i !== cur) player.pause();
+    if (i !== cur || view.hidden) SFX.tick();
     cur = i; elapsed = 0;
     slideEls.forEach(s => s.classList.remove('on'));
     tc.classList.remove('flipped', 'ready'); clearTimeout(readyT);
-    if (SLIDES[i].cls === 'w-pack') readyT = setTimeout(() => tc.classList.add('ready'), 3650);
+    if (SLIDES[i].cls === 'w-pack') readyT = setTimeout(() => { tc.classList.add('ready'); SFX.sparkle(); }, 3650);
     void box.offsetWidth;
     slideEls[i].classList.add('on');
     barEls.forEach((b, k) => b.style.width = k < i ? '100%' : '0%');
     slideEls[i].querySelectorAll('[data-count]').forEach(countUp);
+    if (SLIDES[i].cls === 'w-sum') setTimeout(SFX.tada, 400);
   }
   function tick(t) {
     const dt = last ? Math.min(t - last, 100) : 0; last = t;

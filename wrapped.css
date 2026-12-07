@@ -371,3 +371,6 @@
 .cone2 b{width:36px;height:31px}
 .cone2 i{border-left-width:15px;border-right-width:15px;border-top-width:36px}
 .cone2 span{font-size:.56rem;white-space:nowrap}
+/* loading state on play buttons, so a slow connection never looks like "nothing happened" */
+.pbtn.buffering .ring{stroke-dasharray:22 78;animation:ringspin .8s linear infinite;transition:none}
+@keyframes ringspin{to{stroke-dashoffset:-100}}

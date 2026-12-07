@@ -273,3 +273,78 @@ html,body{overflow-x:clip}
 .wc-shape.s2{bottom:-14%;left:-22%}
 .wc-title{color:#fff;text-shadow:0 2px 0 #2b0f5c}
 .wc-year,.wc-title{z-index:2;text-shadow:0 3px 18px #2b0f5c88}
+
+/* ===================== v4 ===================== */
+/* --- Candles v3: chunky, each its own colour, easy to tell apart --- */
+.cake{width:300px;margin-top:84px}
+.candles{left:18px;right:18px;bottom:calc(100% - 22px);justify-content:space-around}
+.candle{width:20px;height:60px;border-radius:5px;background:repeating-linear-gradient(-45deg,var(--cc) 0 6px,#fff 6px 11px);box-shadow:inset -4px 0 0 #0000001a,0 2px 0 #0000000d}
+.candle:nth-child(even){height:50px}
+.candle::after{width:20px;height:30px;bottom:calc(100% + 4px);animation:flick .3s infinite alternate;animation-delay:var(--d,0s);
+  transform-origin:50% 100%;rotate:calc(var(--wind,0) * -35deg)}
+.candle::before{content:'';position:absolute;left:50%;bottom:100%;width:2px;height:6px;background:#5a4636;transform:translateX(-50%);border-radius:1px}
+.candle:not(.out){filter:drop-shadow(0 0 10px #ffcf6688)}
+.candle.out::after{animation:smoke 1.4s ease-out forwards;background:radial-gradient(circle,#c9c3bacc,#c9c3ba00 70%);box-shadow:none;width:22px;height:22px;border-radius:50%}
+@keyframes smoke{0%{transform:translate(-50%,0) scale(.4);opacity:1}100%{transform:translate(-30%,-60px) scale(2.4);opacity:0}}
+.candle button{inset:-48px -14px -6px}
+.candle-left{font-family:var(--hand);font-size:1.4rem;color:var(--amber-2);margin-top:14px;min-height:1.4em}
+.ghost-btn{display:inline-block;margin-top:10px;padding:9px 16px;border-radius:999px;border:1.5px dashed var(--blue-2);color:var(--blue-ink);font-weight:800;font-size:.88rem;background:#ffffff80;transition:transform .15s}
+.ghost-btn:active{transform:scale(.95)}
+#blowBtn.on{border-style:solid;background:var(--blue);animation:bob 1s ease-in-out infinite}
+@media(max-width:420px){.cake{width:280px}}
+
+/* --- Ice cream counter: the Oreo donut --- */
+.scoop.donut{background:none!important;box-shadow:none;width:130px;height:auto;margin-top:0;animation:donutDrop .7s cubic-bezier(.3,1.6,.5,1)}
+.scoop.donut .stk{width:120px;height:120px}
+@keyframes donutDrop{from{transform:translateY(-120px) rotate(-200deg);opacity:0}}
+.cone2.donut .stk{width:46px;height:46px;animation:spinslow 6s linear infinite}
+@keyframes spinslow{to{transform:rotate(360deg)}}
+
+/* --- Photo pile --- */
+#photos{text-align:center}
+.pile-wrap{position:relative;padding:34px 0 10px}
+.pile-wrap .sticky{position:absolute;z-index:30;left:-4px;top:0;max-width:170px;font-size:1.15rem;margin:0;pointer-events:none}
+.pile{position:relative;width:min(290px,76vw);aspect-ratio:3/4.15;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.pc{position:absolute;inset:0;transform:translate(calc(var(--k,0) * 4px),calc(var(--k,0) * 5px)) rotate(var(--rot));transition:transform .45s cubic-bezier(.2,1.2,.4,1),translate .4s cubic-bezier(.2,1.2,.4,1),rotate .4s;cursor:grab;perspective:900px}
+.pc.top{transform:rotate(calc(var(--rot) * .35))}
+.pc.drag{transition:none;cursor:grabbing}
+.pc.fling{transition:translate .38s ease-in,rotate .38s ease-in}
+.pc.return{transition:none}
+.pc-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+.pc.flipped .pc-in{transform:rotateY(180deg)}
+.pc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border-radius:4px;box-shadow:0 10px 24px #2d4f7330}
+.pc-front{padding:10px 10px 42px}
+.pc-img{width:100%;height:100%;overflow:hidden;border-radius:2px;background:#eee}
+.pc-img img,.pc-img .ph{width:100%;height:100%;object-fit:cover;display:block}
+.pc-img img{filter:sepia(.9) brightness(1.9) contrast(.45) blur(5px);transition:filter 2.8s ease}
+.pc.dev .pc-img img{filter:none}
+.pc-img .ph{display:grid;place-items:center;background:repeating-linear-gradient(45deg,#f6efe2 0 10px,#fbf6ec 10px 20px);color:var(--muted);font-size:.9rem}
+.pc-cap{position:absolute;left:0;right:0;bottom:8px;font-family:var(--hand);font-size:1.35rem;color:var(--ink)}
+.tape{position:absolute;left:50%;top:-12px;width:86px;height:26px;transform:translateX(-50%) rotate(-4deg);background:var(--tape);z-index:2;box-shadow:0 1px 2px #0001}
+.pc-back{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;
+  background:var(--paper);background-image:repeating-linear-gradient(transparent 0 27px,#bcd7ee66 27px 28px)}
+.pc-back p{font-family:var(--hand);font-size:1.7rem;line-height:1.1;color:var(--blue-ink)}
+.pc-back small{margin-top:14px;font-weight:800;color:var(--muted);font-size:.75rem;letter-spacing:1px}
+.pile-bar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;margin-top:22px}
+.pile-hint{font-family:var(--hand);font-size:1.35rem;color:var(--amber-2)}
+.pile-hint b{font-family:var(--body);font-size:.85rem;color:var(--blue-ink);background:var(--blue);padding:2px 8px;border-radius:999px;margin-left:4px}
+.pile.spread{width:100%;aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;touch-action:auto}
+@media(min-width:620px){.pile.spread{grid-template-columns:repeat(3,1fr)}}
+.pile.spread .pc{position:relative;inset:auto;aspect-ratio:3/4.15;transform:rotate(var(--rot));z-index:auto!important;animation:polin .6s cubic-bezier(.2,1.3,.4,1) both}
+.pile.spread .pc:nth-child(2){animation-delay:.05s}.pile.spread .pc:nth-child(3){animation-delay:.1s}.pile.spread .pc:nth-child(4){animation-delay:.15s}.pile.spread .pc:nth-child(5){animation-delay:.2s}.pile.spread .pc:nth-child(6){animation-delay:.25s}
+.pile.spread .pc-front{padding:7px 7px 30px}.pile.spread .pc-cap{font-size:1.05rem;bottom:4px}.pile.spread .tape{width:56px;height:18px;top:-8px}.pile.spread .pc-back p{font-size:1.2rem}
+
+/* --- Game --- */
+#game{text-align:center}
+.game-box{margin-top:14px;border-radius:20px;background:linear-gradient(160deg,#ffffffa0,#fbf3e4a0);border:1px dashed var(--blue-2);padding:10px 6px 4px}
+.game-box iframe{display:block;width:100%;height:520px;border:0;background:transparent;color-scheme:light}
+
+/* --- Little extras --- */
+.hero-photo{cursor:pointer}
+.hero-photo:active{transform:scale(.97)}
+.stamp{cursor:pointer}
+.stamp.thunk{animation:thunk .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes thunk{0%{transform:rotate(12deg) scale(1.5);opacity:.4}100%{transform:rotate(12deg) scale(1)}}
+.sign small{font-size:1.05rem;color:var(--muted)}
+.cone2.donut .stk{width:40px;height:40px}
+.f-ice .cones{gap:2px;padding-right:4px}
