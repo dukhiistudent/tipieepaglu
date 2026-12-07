@@ -557,3 +557,16 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) { if (!bgm.paused) { bgmHidden = true; bgm.pause(); } if (!player.paused) player.pause(); }
   else if (bgmHidden) { bgmHidden = false; audioCtx(); bgm.play().catch(() => {}); }
 });
+
+// ---------- Window quote: words appear one by one, tap the glass to see her reflection ----------
+{
+  const q = $('#wquote');
+  q.innerHTML = q.textContent.trim().split(/\s+/).map((w, i) => `<span style="--i:${i}">${esc(w)}</span>`).join(' ');
+  const qio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { q.classList.add('show'); qio.disconnect(); } }), { threshold: .2 });
+  qio.observe(q);
+  $('#win').addEventListener('click', e => {
+    const w = e.currentTarget; w.classList.toggle('lit');
+    if (w.classList.contains('lit')) { SFX.sparkle(); burst(e.clientX, e.clientY, ['✨', '💛', '🪟'], 10); $('#winHint').textContent = "there. now it's not blank anymore"; }
+    else { SFX.tap(); $('#winHint').textContent = 'tap the window'; }
+  });
+}

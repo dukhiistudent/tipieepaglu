@@ -348,3 +348,26 @@ html,body{overflow-x:clip}
 .sign small{font-size:1.05rem;color:var(--muted)}
 .cone2.donut .stk{width:40px;height:40px}
 .f-ice .cones{gap:2px;padding-right:4px}
+
+/* --- Window quote --- */
+#window{text-align:center}
+.win{position:relative;display:block;width:min(64vw,250px);aspect-ratio:3/4.1;margin:18px auto 0;border-radius:999px 999px 10px 10px;
+  padding:12px;background:#fffaf1;box-shadow:0 22px 50px #2d4f7330,inset 0 0 0 2px #e7d7b8}
+.win-glass{position:absolute;inset:12px;border-radius:999px 999px 4px 4px;overflow:hidden;
+  background:linear-gradient(170deg,#dbe9f6 0%,#eef4fa 45%,#f9ecd3 100%)}
+.win-glass img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.16;filter:blur(3px) saturate(.6);transform:scaleX(-1) scale(1.06);transition:opacity 1.4s ease,filter 1.4s ease,transform 1.4s ease}
+.win.lit .win-glass img{opacity:.92;filter:none;transform:scaleX(-1) scale(1)}
+.glare{position:absolute;top:-20%;bottom:-20%;width:34%;left:-60%;background:linear-gradient(100deg,transparent,#ffffffcc 45%,#ffffff55 55%,transparent);transform:rotate(14deg);animation:glare 5.5s ease-in-out infinite}
+@keyframes glare{0%,55%{left:-60%}100%{left:130%}}
+.win-bars{position:absolute;inset:12px;border-radius:999px 999px 4px 4px;pointer-events:none;
+  background:linear-gradient(#fffaf1,#fffaf1) 50% 0/7px 100% no-repeat,linear-gradient(#fffaf1,#fffaf1) 0 58%/100% 7px no-repeat;box-shadow:inset 0 0 0 1px #0000000d}
+.win-sill{position:absolute;left:-14px;right:-14px;bottom:-12px;height:16px;border-radius:5px;background:#f0e2c8;box-shadow:0 8px 16px #2d4f7322}
+.win:active{transform:scale(.98)}
+.win-hint{font-family:var(--hand);font-size:1.25rem;color:var(--blue-2);margin-top:22px;min-height:1.3em}
+.wquote{position:relative;margin:26px auto 0;max-width:440px;padding:26px 22px 22px;font-family:var(--display);font-style:italic;font-weight:500;
+  font-size:clamp(1.45rem,6.4vw,1.95rem);line-height:1.3;color:var(--blue-ink)}
+.wquote::before,.wquote::after{position:absolute;font-family:var(--display);font-size:4.6rem;line-height:1;color:var(--amber);font-style:normal}
+.wquote::before{content:'“';left:-4px;top:-8px}
+.wquote::after{content:'”';right:-2px;bottom:-40px}
+.wquote span{display:inline-block;opacity:0;transform:translateY(10px);filter:blur(4px);transition:opacity .6s,transform .6s,filter .6s;transition-delay:calc(var(--i) * 90ms)}
+.wquote.show span{opacity:1;transform:none;filter:none}
