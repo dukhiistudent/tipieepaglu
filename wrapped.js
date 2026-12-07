@@ -21,8 +21,8 @@
 
     { cls: 'w-orb', dur: 5500, html: `${aur('top', 'cool')}${aur('bot', 'cool')}
       <div class="orb"><div class="orb-in">
-        <div class="num" data-count="${MINUTES}">0</div>
-        <div class="small">minutes I spent listening to you this year</div>
+        <div class="num words">${W('Almost', .2)}${W('whole year', .4)}</div>
+        <div class="small">that's how long I spent thinking about you this year</div>
         <div class="tiny">#1 thing I did all year</div>
       </div></div>` },
 
@@ -83,7 +83,7 @@
           <div class="tc-ph"><img src="${ARTIST_PHOTO}" alt=""></div>
           <div class="tc-name">${esc(ARTIST)}</div>
           <div class="tc-stats"><div><small>Top listener</small><b>0.001%</b><small>(it's me)</small></div>
-            <div><small>Minutes listened</small><b>${MINUTES.toLocaleString('en-IN')}</b></div></div>
+            <div><small>Time spent thinking</small><b>Almost whole year</b></div></div>
           ${STK('kinderjoy', '🥚', 'sm')}
           <div class="tc-gloss"></div>
         </div>
@@ -101,7 +101,7 @@
         <div class="sum-grid">
           <div><small>Top Artist</small><ol><li>${esc(ARTIST)}</li></ol></div>
           <div><small>Top Songs</small><ol>${TRACKS.map(t => `<li>${esc(t.title)}</li>`).join('')}</ol></div>
-          <div><small>Minutes</small><b>${MINUTES.toLocaleString('en-IN')}</b></div>
+          <div><small>Thinking time</small><b>Almost whole year</b></div>
           <div><small>Top Genre</small><b>Classical + chaos</b></div>
         </div>
         <div class="sum-foot">happy 17th, NGA · from Soilesh-The baddie</div>

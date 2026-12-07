@@ -387,6 +387,8 @@ TRACKS.forEach((t, i) => {
 });
 
 // ---------- Favourites: show the actual thing ----------
+// poster rows loop on their own, fading out at the edges
+const MARQUEE = (...posters) => `<div class="poster-row marquee" style="--mqd:${posters.length * 5}s"><div class="mq-track">${posters.join('')}<span class="mq-copy" aria-hidden="true">${posters.join('')}</span></div></div>`;
 const FAV_TILES = [
   { cls: 'f-colour wide', label: 'Colours', note: 'that\'s why this whole site looks like this', html: `
       <div class="swatches"><div class="sw" style="--c:#bcd7ee"><b>Pastel blue</b><small>#BCD7EE</small></div>
@@ -397,15 +399,12 @@ const FAV_TILES = [
       <span class="ptime" data-audio="guz"></span>` },
   { cls: 'f-ice', label: 'Ice cream', note: 'and Arun\'s Oreo donut. Oct 4.', html: `
       <div class="cones"><div class="cone2" style="--s:#6b3f2a"><i></i><b></b><span>Chocolate</span></div><div class="cone2" style="--s:#e6a94a"><i></i><b></b><span>Butterscotch</span></div><div class="cone2 donut">${STK('donut', '🍩', 'big')}<span>Oreo donut</span></div></div>` },
-  { cls: 'f-place wide', label: 'Place', note: 'anywhere lush green & spiritual', html: `
+  { cls: 'f-place wide', label: 'Place', note: 'Rishikesh. Lush green + spiritual, exactly your type 🌿', html: `
       <div class="scene"><div class="sun"></div><div class="m m3"></div><div class="m m2"></div><div class="temple"></div><div class="m m1"></div><div class="mist"></div>
-      </div>` },
-  { cls: 'f-posters wide', label: 'Movies', note: 'swipe →', html: `<div class="poster-row">
-      ${POSTER('vivah', 'Vivah', '#a3362b')}${POSTER('malamaal-weekly', 'Malamaal Weekly', '#c9861a')}${POSTER('harry-potter', 'Harry Potter', '#1f2a44')}${POSTER('bhool-bhulaiyaa', 'Bhool Bhulaiyaa', '#3b2a1a')}</div>` },
-  { cls: 'f-posters', label: 'Cartoons', note: 'classics only', html: `<div class="poster-row">
-      ${POSTER('chhota-bheem', 'Chhota Bheem', '#e07a1f')}${POSTER('krish-trish-baltiboy', 'Krish Trish & Baltiboy', '#3f7a3a')}${POSTER('roll-no-21', 'Roll No. 21', '#2c5fa8')}</div>` },
-  { cls: 'f-posters', label: 'Series', note: 'and Bhabhiji lmao', html: `<div class="poster-row">
-      ${POSTER('tvd', 'The Vampire Diaries', '#2b1d1d')}${POSTER('stranger-things', 'Stranger Things', '#7a1010')}${POSTER('bhabhiji', 'Bhabhiji Ghar Par Hai', '#b5432b')}</div>` },
+      <img class="scene-photo" src="assets/rishikesh.jpg" alt="Rishikesh" loading="lazy" onerror="this.remove()"><span class="scene-tag">📍 Rishikesh</span></div>` },
+  { cls: 'f-posters wide', label: 'Movies', note: 'comfort movies, on loop', html: `${MARQUEE(POSTER('vivah', 'Vivah', '#a3362b'), POSTER('malamaal-weekly', 'Malamaal Weekly', '#c9861a'), POSTER('harry-potter', 'Harry Potter', '#1f2a44'), POSTER('bhool-bhulaiyaa', 'Bhool Bhulaiyaa', '#3b2a1a'))}` },
+  { cls: 'f-posters', label: 'Cartoons', note: 'classics only', html: `${MARQUEE(POSTER('chhota-bheem', 'Chhota Bheem', '#e07a1f'), POSTER('krish-trish-baltiboy', 'Krish Trish & Baltiboy', '#3f7a3a'), POSTER('roll-no-21', 'Roll No. 21', '#2c5fa8'))}` },
+  { cls: 'f-posters', label: 'Series', note: 'and Bhabhiji lmao', html: `${MARQUEE(POSTER('tvd', 'The Vampire Diaries', '#2b1d1d'), POSTER('stranger-things', 'Stranger Things', '#7a1010'), POSTER('bhabhiji', 'Bhabhiji Ghar Par Hai', '#b5432b'))}` },
   { cls: 'f-hobby wide', label: 'Hobbies', note: 'topper in all three', html: `
       <div class="hob">
         <div class="hob-i">${STK('mic', '🎤', 'big')}<small>Singing</small></div>
