@@ -608,3 +608,26 @@ document.addEventListener('visibilitychange', () => {
     else { SFX.tap(); $('#winHint').textContent = 'tap the window'; }
   });
 }
+
+// ---------- Letter: a sealed envelope, then the words get "written" as she reads ----------
+{
+  const env = $('#env'), box = $('#letterBox');
+  const inkIO = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('ink'); inkIO.unobserve(e.target);
+    if (e.target.classList.contains('sign')) setTimeout(() => SFX.tap(), 600);
+  }), { threshold: .3 });
+  env.addEventListener('click', e => {
+    if (env.classList.contains('open')) return;
+    env.classList.add('open'); SFX.paper(); setTimeout(SFX.sparkle, 450);
+    burst(e.clientX, e.clientY, ['💌', '💛', '✨', '🐈‍⬛'], 12);
+    setTimeout(() => {
+      $('#envWrap').classList.add('gone');
+      box.classList.remove('sealed'); box.classList.add('unfold');
+      box.querySelectorAll('p').forEach(p => { p.classList.add('ink-wait'); inkIO.observe(p); });
+      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 1300);
+  });
+  const sk = $('#sk');
+  sk.addEventListener('click', e => { SFX.chime(); burst(e.clientX, e.clientY, ['💛', '💙', '✨', '🫶🏻'], 18); sk.classList.remove('beat'); void sk.offsetWidth; sk.classList.add('beat'); });
+}
