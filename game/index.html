@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#fbf3e4">
 <meta name="robots" content="noindex, nofollow">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Caveat:wght@700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
-<title>Merge her up</title>
+<title>Tipiee maxxing 🐈</title>
 <style>
   :root {
     --line: #2d4f73;
     --cell: #fffaf1;
-    --lw: clamp(4px, 1.1vmin, 7px);
-    --board: min(96vw, calc(100dvh - 120px), 560px);
+    --lw: clamp(4px, 1vmin, 6px);
+    --board: min(96vw, calc(100dvh - 190px), 560px);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; background: transparent; color: #2d4f73; }
@@ -39,7 +39,7 @@
     padding: var(--lw); touch-action: none; cursor: pointer; border-radius: 16px; box-shadow: 0 14px 30px #2d4f7333;
   }
   .cells, .layer { position: absolute; inset: var(--lw); }
-  .cells { display: grid; gap: var(--lw); grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
+  .cells { display: grid; gap: var(--lw); grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); }
   .cell { background: var(--cell); border-radius: 9px; }
   .cell.sel { background: #fde9bf; }
   .layer { pointer-events: none; }
@@ -47,7 +47,7 @@
   .tile { position: absolute; transition: left .2s ease-out, top .2s ease-out; }
   .tile.dragging { transition: none; z-index: 3; }
   .tile.moving { z-index: 2; }
-  .face { position: absolute; inset: 5%; display: flex; align-items: center; justify-content: center; }
+  .face { position: absolute; inset: 4%; display: flex; align-items: center; justify-content: center; }
   .face img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; box-shadow: 0 3px 8px #2d4f7322; pointer-events: none; -webkit-user-drag: none; }
   .ph {
     width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -78,13 +78,37 @@
   }
   button:active { background: var(--line); color: #fff; }
   .tile.pop .face { animation: pop .35s cubic-bezier(.2,1.6,.4,1); }
+  .tile.grad { transition: transform .45s ease-in, opacity .45s; transform: translateY(-30%) scale(.4); opacity: 0; }
   @keyframes pop { 0% { transform: scale(.7); } 100% { transform: scale(1); } }
   .plus { position: absolute; font-family: Caveat, cursive; font-weight: 700; font-size: 26px; color: #e09a2d; pointer-events: none; animation: up .9s ease-out forwards; z-index: 5; text-shadow: 0 2px 0 #fff; }
   @keyframes up { to { transform: translateY(-50px); opacity: 0; } }
+  body:not(.embed) { background: linear-gradient(160deg, #bcd7ee 0%, #fbf3e4 55%, #f8dfae 100%); background-attachment: fixed; }
+  .gtitle { width: var(--board); display: flex; align-items: baseline; justify-content: space-between; margin: 0; }
+  .gtitle h1 { margin: 0; font-family: Fraunces, serif; font-size: clamp(26px, 8vw, 36px); color: var(--line); line-height: 1; }
+  .gtitle span { font-family: Caveat, cursive; font-weight: 700; font-size: 20px; color: #e09a2d; }
+  body.embed .gtitle { display: none; }
+  .lvlrow { width: var(--board); display: flex; align-items: center; gap: 6px; margin-top: -4px; }
+  .lvlrow small { text-transform: uppercase; letter-spacing: 1px; font-size: 11px; color: #7b8fa6; font-weight: 800; }
+  .lvlrow b { font-family: Fraunces, serif; font-size: 15px; min-width: 40px; }
+  .lvlbar { flex: 1; height: 8px; border-radius: 99px; background: #2d4f7318; overflow: hidden; }
+  .lvlbar i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #8fb8dc, #f2b84b); transition: width .5s cubic-bezier(.3,1.4,.5,1); }
+  .toast { position: absolute; left: 50%; top: 10px; transform: translate(-50%, -20px); opacity: 0; z-index: 9; display: flex; align-items: center; gap: 8px;
+    background: #fffaf1; border: 2.5px solid var(--line); border-radius: 999px; padding: 4px 14px 4px 4px; font-weight: 800; font-size: 13px; white-space: nowrap;
+    box-shadow: 0 8px 20px #2d4f7333; transition: transform .35s cubic-bezier(.3,1.5,.5,1), opacity .3s; pointer-events: none; }
+  .toast.show { transform: translate(-50%, 0); opacity: 1; }
+  .toast img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+  .toast small { display: block; font-size: 10px; color: #e09a2d; letter-spacing: 1px; text-transform: uppercase; }
+  .over.win h2 { color: #e09a2d; }
+  .over.win .best-face { width: 46%; animation: winpop .9s cubic-bezier(.2,1.5,.4,1) both; }
+  @keyframes winpop { from { transform: scale(.3) rotate(-20deg); opacity: 0; } }
+  .over .row { display: flex; gap: 8px; }
+  .confetti { position: absolute; top: -10px; font-size: 20px; pointer-events: none; z-index: 11; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(var(--fy, 700px)) rotate(540deg); opacity: .2; } }
   body.embed { min-height: 0; height: auto; padding: 4px 0; --board: min(96vw, 560px); overflow: hidden; }
 </style>
 </head>
 <body>
+  <div class="gtitle"><h1>Tipiee maxxing</h1><span>happy 17th 🐈‍⬛</span></div>
   <div class="bar">
     <div class="stat"><small>Score</small><b id="score">0</b></div>
     <div class="stat"><small>Best</small><b id="best">0</b></div>
@@ -95,19 +119,21 @@
     </div>
   </div>
 
+  <div class="lvlrow"><small>Lvl</small><b id="lvl">1/17</b><div class="lvlbar"><i id="lvlfill"></i></div></div>
   <div class="board" id="board">
+    <div class="toast" id="toast"></div>
     <div class="cells" id="cells"></div>
     <div class="layer" id="layer"></div>
     <div class="over" id="over">
       <h2>No moves left 😭</h2>
       <div class="best-face" id="overFace"></div>
       <p id="overText"></p>
-      <button id="again">Play again</button>
+      <div class="row"><button id="keep" hidden>Keep playing</button><button id="again">Play again</button></div>
     </div>
   </div>
 
   <div class="foot">
-    <span>Swipe a pic onto the same pic next to it. Reach the final form ✌🏻</span>
+    <span>Swipe a pic onto the same one next to it. Cats → her → the final boss 👀</span>
     <button id="mute" title="Sound">🔊</button>
     <button id="restart">Restart</button>
   </div>
@@ -121,7 +147,7 @@
     { name: "Tier 4", color: "#fbbf24" }, { name: "Tier 5", color: "#34d399" }, { name: "Tier 6", color: "#f472b6" },
   ];
   if (/[?&]embed/.test(location.search)) document.body.classList.add("embed");
-  const N = 3, TOP = PIECES.length - 1, SPAWN_EVERY = 2;
+  const N = 4, TOP = PIECES.length - 1, SPAWN_EVERY = 2, LAG = 2, START = 8;
   const $ = (id) => document.getElementById(id);
   const board = $("board"), cellsEl = $("cells"), layer = $("layer");
   if (window.GAME_TITLE) document.title = window.GAME_TITLE;
@@ -169,12 +195,52 @@
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.02);
   }
+  function noiseBuf(dur) {
+    const n = Math.floor(ac.sampleRate * dur), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    const src = ac.createBufferSource(); src.buffer = b; return src;
+  }
+  // a little synthesised meow: buzzy voice through two moving "mouth" filters
+  function meow(pitch = 1, dur = 0.42, vol = 0.16, sad = false, delay = 0) {
+    if (!ac) return;
+    const t = ac.currentTime + delay, f0 = 520 * pitch;
+    const o = ac.createOscillator(); o.type = "sawtooth";
+    o.frequency.setValueAtTime(f0 * 0.75, t);
+    o.frequency.linearRampToValueAtTime(f0 * 1.22, t + dur * 0.35);
+    o.frequency.linearRampToValueAtTime(sad ? f0 * 0.55 : f0 * 0.86, t + dur);
+    const vib = ac.createOscillator(), vg = ac.createGain(); vib.frequency.value = 7; vg.gain.value = f0 * 0.025; vib.connect(vg); vg.connect(o.frequency);
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.05);
+    g.gain.setValueAtTime(vol, t + dur * 0.6); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    [[650, 1700, 900, 7, 1], [2500, 3100, 2300, 9, 0.45]].forEach(([a, b, c, q, lvl]) => {
+      const f = ac.createBiquadFilter(), fg = ac.createGain(); f.type = "bandpass"; f.Q.value = q;
+      f.frequency.setValueAtTime(a, t); f.frequency.linearRampToValueAtTime(b, t + dur * 0.4); f.frequency.linearRampToValueAtTime(c, t + dur);
+      fg.gain.value = lvl; o.connect(f); f.connect(fg); fg.connect(g);
+    });
+    g.connect(master); o.start(t); vib.start(t); o.stop(t + dur + 0.05); vib.stop(t + dur + 0.05);
+  }
+  function purr(dur = 0.35, vol = 0.22) {
+    if (!ac) return;
+    const t = ac.currentTime, src = noiseBuf(dur), lp = ac.createBiquadFilter(), g = ac.createGain(), am = ac.createGain(), lfo = ac.createOscillator();
+    lp.type = "lowpass"; lp.frequency.value = 320; lfo.frequency.value = 24; lfo.connect(am.gain); am.gain.value = 0.5;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.04); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(lp); lp.connect(am); am.connect(g); g.connect(master); src.start(t); lfo.start(t); src.stop(t + dur); lfo.stop(t + dur);
+  }
+  function hiss(vol = 0.07) {
+    if (!ac) return;
+    const t = ac.currentTime, src = noiseBuf(0.25), hp = ac.createBiquadFilter(), g = ac.createGain();
+    hp.type = "highpass"; hp.frequency.value = 3500;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
+    src.connect(hp); hp.connect(g); g.connect(master); src.start(t); src.stop(t + 0.26);
+  }
   const sfx = {
-    merge: (tier) => { const f = 260 * Math.pow(2, (tier * 3) / 12); tone(f, 0.14, "triangle", 0.2, f * 1.4); },
-    slide: () => tone(300, 0.07, "sine", 0.06, 220),
-    bump: () => tone(110, 0.08, "square", 0.04, 80),
-    top: () => [0, 4, 7, 12].forEach((s, i) => tone(392 * Math.pow(2, s / 12), 0.25, "triangle", 0.14, null, i * 0.07)),
-    over: () => [7, 3, 0].forEach((s, i) => tone(330 * Math.pow(2, s / 12), 0.3, "sine", 0.12, null, i * 0.15)),
+    merge: (tier) => meow(0.85 + Math.min(tier, 16) * 0.045, 0.32 + Math.random() * 0.1, 0.15),
+    slide: () => purr(0.22, 0.18),
+    bump: () => hiss(),
+    spawn: () => meow(1.7, 0.12, 0.05),
+    unlock: () => { meow(1.15, 0.5, 0.17); tone(1318, 0.3, "sine", 0.05, null, 0.35); tone(1760, 0.35, "sine", 0.05, null, 0.45); },
+    top: () => { meow(1, 0.7, 0.18); meow(1.3, 0.5, 0.14, false, 0.55); [0, 4, 7, 12, 16].forEach((s, i) => tone(523 * Math.pow(2, s / 12), 0.35, "triangle", 0.1, null, 1 + i * 0.08)); },
+    over: () => meow(0.8, 0.9, 0.16, true),
   };
 
   // ---------- state ----------
@@ -182,8 +248,8 @@
       movesToSpawn = SPAWN_EVERY, busy = false, over = false, selected = -1, uid = 0;
   const rc = (i) => [Math.floor(i / N), i % N];
   const idx = (r, c) => r * N + c;
-  function loadBest() { try { return +localStorage.getItem("mergeup-best-reel") || 0; } catch (e) { return 0; } }
-  function saveBest() { try { localStorage.setItem("mergeup-best-reel", best); } catch (e) {} }
+  function loadBest() { try { return +localStorage.getItem("tipiee-best") || 0; } catch (e) { return 0; } }
+  function saveBest() { try { localStorage.setItem("tipiee-best", best); } catch (e) {} }
 
   function place(t, i) {
     const [r, c] = rc(i), lw = "var(--lw)", size = `((100% - ${N - 1} * ${lw}) / ${N})`;
@@ -202,12 +268,23 @@
   }
   function removeTile(t) { tiles.delete(t); t.el.remove(); }
 
+  // new pieces follow her up the ladder: they're always one of the 2 levels just below her best
   function rollNext() {
-    // mostly the base piece, sometimes the second tier once the player is past it
-    const r = Math.random();
-    if (highest >= 3 && r < 0.2) return Math.min(1, TOP);
-    if (highest >= 1 && r < 0.08) return Math.min(1, TOP);
-    return 0;
+    const base = Math.max(0, highest - LAG);
+    if (highest >= 2 && Math.random() < 0.22) return Math.min(base + 1, highest - 1);
+    return base;
+  }
+  // pieces left too far behind "graduate" off the board, so it never clogs up
+  function graduate() {
+    const base = Math.max(0, highest - LAG);
+    let n = 0;
+    tiles.forEach((t) => {
+      if (t.tier >= base) return;
+      grid[t.i] = null; tiles.delete(t); n++;
+      t.el.classList.add("grad"); setTimeout(() => t.el.remove(), 500);
+    });
+    if (n) { score += n * 5; updateScore(); }
+    if (next < base) { next = rollNext(); showNext(); }
   }
   function showNext() {
     fillFace($("next"), next);
@@ -220,9 +297,40 @@
     score = 0; highest = 0; over = false; busy = false; pending = null; movesToSpawn = SPAWN_EVERY; best = loadBest();
     cellsEl.textContent = "";
     for (let i = 0; i < N * N; i++) { const d = document.createElement("div"); d.className = "cell"; cellsEl.appendChild(d); }
-    for (let i = 0; i < N * N; i++) makeTile(0, i, false);   // like the reel: start full of base pieces
+    const start = [...Array(N * N).keys()].sort(() => Math.random() - 0.5).slice(0, START);
+    start.forEach((i) => makeTile(0, i, false));
     selected = -1; next = rollNext(); showNext(); updateScore();
-    $("over").classList.remove("show");
+    $("over").classList.remove("show", "win"); won = false; paintLevel();
+  }
+  function paintLevel() {
+    $("lvl").textContent = `${highest + 1}/${PIECES.length}`;
+    $("lvlfill").style.width = ((highest + 1) / PIECES.length * 100) + "%";
+  }
+  let toastT = 0;
+  function unlocked(tier) {
+    paintLevel();
+    const p = PIECES[tier], t = $("toast");
+    t.innerHTML = `${imgOk[tier] ? `<img src="${p.img}" alt="">` : ""}<span><small>${tier === TOP ? "final boss unlocked" : "new unlock"}</small></span>`;
+    t.querySelector("span").appendChild(document.createTextNode(p.name || "Level " + (tier + 1)));
+    t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 1800);
+    if (tier === TOP) { sfx.top(); confetti(); setTimeout(win, 900); } else sfx.unlock();
+  }
+  function confetti() {
+    const items = ["🐈", "🐾", "💛", "✨", "🎉", "💙"];
+    for (let i = 0; i < 26; i++) {
+      const c = document.createElement("span"); c.className = "confetti"; c.textContent = items[i % items.length];
+      c.style.left = Math.random() * 100 + "%"; c.style.animationDuration = (1.6 + Math.random() * 1.4) + "s";
+      c.style.setProperty("--fy", board.clientHeight + 40 + "px"); board.appendChild(c); setTimeout(() => c.remove(), 3200);
+    }
+  }
+  let won = false;
+  function win() {
+    if (won) return; won = true;
+    const f = $("overFace"); f.textContent = "";
+    const face = document.createElement("div"); face.className = "face"; fillFace(face, TOP); f.appendChild(face);
+    $("over").querySelector("h2").textContent = "Final boss unlocked 👑";
+    $("overText").innerHTML = `Cats → her → this. Score <b>${score.toLocaleString()}</b><br>Happy 17th, NGA 🐈‍⬛`;
+    $("keep").hidden = false; $("over").classList.add("show", "win");
   }
   function updateScore() {
     if (score > best) { best = score; saveBest(); }
@@ -257,15 +365,15 @@
     setTimeout(() => {
       removeTile(a);
       if (tier === TOP) {             // two final pieces: both clear for a bonus
-        grid[to] = null; removeTile(b); score += 5000; sfx.top();
+        grid[to] = null; removeTile(b); score += 5000; sfx.top(); confetti();
       } else {
         b.tier = tier + 1; fillFace(b.face, b.tier);
-        const pts = 10 * Math.pow(3, tier);
-        score += pts; sfx.merge(b.tier);
+        const pts = 10 * Math.pow(2, tier);
+        score += pts;
         b.el.classList.remove("pop"); void b.el.offsetWidth; b.el.classList.add("pop");
         const pl = document.createElement("div"); pl.className = "plus"; pl.textContent = "+" + pts;
         pl.style.left = b.el.style.left; pl.style.top = b.el.style.top; layer.appendChild(pl); setTimeout(() => pl.remove(), 900);
-        highest = Math.max(highest, b.tier);
+        if (b.tier > highest) { highest = b.tier; unlocked(b.tier); graduate(); } else sfx.merge(b.tier);
       }
       updateScore(); afterMove(0);
     }, 200);
@@ -278,7 +386,7 @@
       const count = N * N - empties.length;
       // a new piece fades in every SPAWN_EVERY moves (every move if the board is nearly empty)
       if (empties.length && (movesToSpawn <= 0 || count < 3)) {
-        makeTile(next, empties[Math.floor(Math.random() * empties.length)], true);
+        makeTile(next, empties[Math.floor(Math.random() * empties.length)], true); sfx.spawn();
         next = rollNext(); movesToSpawn = SPAWN_EVERY;
       }
       showNext(); busy = false;
@@ -303,6 +411,7 @@
       const face = document.createElement("div"); face.className = "face"; fillFace(face, highest); f.appendChild(face);
       const name = String(PIECES[highest].name || "Tier " + (highest + 1)).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
       $("overText").innerHTML = `Score <b>${score.toLocaleString()}</b> · Best <b>${best.toLocaleString()}</b><br>Furthest: ${name}`;
+      $("over").querySelector("h2").textContent = "No moves left 😭"; $("keep").hidden = true; $("over").classList.remove("win");
       $("over").classList.add("show");
     }, 500);
   }
@@ -365,6 +474,7 @@
     b.dataset.armed = "1"; b.textContent = "Tap again"; armT = setTimeout(() => { delete b.dataset.armed; b.textContent = "Restart"; }, 2000);
   });
   $("again").addEventListener("click", newGame);
+  $("keep").addEventListener("click", () => { $("over").classList.remove("show", "win"); $("keep").hidden = true; });
   function paintMute() { $("mute").textContent = muted ? "🔇" : "🔊"; }
   $("mute").addEventListener("click", () => {
     muted = !muted; ensureAudio(); if (master) master.gain.value = muted ? 0 : 0.6;
