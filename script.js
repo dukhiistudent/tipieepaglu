@@ -447,7 +447,7 @@ const FAV_TILES = [
       <div class="hob">
         <div class="hob-i">${STK('mic', '🎤', 'big')}<small>Singing</small></div>
         <div class="hob-i"><svg class="hob-mandala" viewBox="0 0 200 200"><use href="#mandala"/></svg><small>Mandala</small></div>
-        <button class="selfie" aria-label="Take a selfie"><span class="cam"><img src="assets/her-red.jpg" alt=""><i class="flash"></i><b class="rec">● SELFIE</b></span><span class="shutter"></span><small>Selfies (tap)</small></button>
+        <button class="selfie" aria-label="Take a selfie"><span class="cam"><img src="assets/real/selfie.jpg" alt=""><i class="flash"></i><b class="rec">● SELFIE</b></span><span class="shutter"></span><small>Selfies (tap)</small></button>
       </div>` },
 ];
 FAV_TILES.forEach(t => {
