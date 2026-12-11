@@ -342,12 +342,12 @@ const ARTIST_PHOTO = 'assets/wrapped/artist.jpg';
 
 // Drop photos into assets/photos/ with these names. Missing ones show a placeholder.
 const PHOTOS = [
-  { src: 'assets/photos/1.jpg', cap: '' },
-  { src: 'assets/photos/2.jpg', cap: '' },
-  { src: 'assets/photos/3.jpg', cap: '' },
-  { src: 'assets/photos/4.jpg', cap: '' },
-  { src: 'assets/photos/5.jpg', cap: '' },
-  { src: 'assets/photos/6.jpg', cap: '' },
+  { src: 'assets/photos/1.jpg', cap: '', back: 'the hand-on-cheek smile. instant favourite 🫠' },
+  { src: 'assets/photos/2.jpg', cap: '', back: 'white collar, side eye, unbothered. NGA behaviour, certified' },
+  { src: 'assets/photos/7.jpg', cap: '', back: 'eyes closed, still serving. how 😭' },
+  { src: 'assets/photos/8.jpg', cap: '', back: 'saree era. the purple one. say less 💜' },
+  { src: 'assets/photos/9.jpg', cap: '', back: 'white saree, soft vibes, zero effort (lie)' },
+  { src: 'assets/photos/10.jpg', cap: '', back: 'the "hmm let me think" pose. classic NGA 🤭' },
 ];
 
 // ---------- Audio: one element per song (voice notes + Guzarish) ----------
@@ -630,4 +630,46 @@ document.addEventListener('visibilitychange', () => {
   });
   const sk = $('#sk');
   sk.addEventListener('click', e => { SFX.chime(); burst(e.clientX, e.clientY, ['💛', '💙', '✨', '🫶🏻'], 18); sk.classList.remove('beat'); void sk.offsetWidth; sk.classList.add('beat'); });
+}
+
+// ---------- Postcards from the hills: swipe the row, tap a card to flip it ----------
+{
+  const CARDS = [
+    { img: 'assets/postcards/1.jpg', front: 'sky ✓ mountains ✓ her ✓', back: 'The sky really said "let me match her vibe" today 🌤️', stamp: '⛰️' },
+    { img: 'assets/postcards/2.jpg', front: 'balcony with a view', back: 'Red railing, red outfit. Coordinated with the whole planet?? 🙂‍↕️', stamp: '🌿' },
+    { img: 'assets/postcards/3.jpg', front: 'waterfall, but make it a backdrop', back: 'Waterfall: 1. NGA: ∞. The waterfall lost, sorry waterfall 💧', stamp: '💧' },
+    { img: 'assets/postcards/4.jpg', front: 'main character exit 🕶️', back: 'Walking away from the jeep like a movie scene. Where\'s my director credit', stamp: '🕶️' },
+    { img: 'assets/postcards/5.jpg', front: 'tea garden posing', back: 'Even the tea gardens got up early to pose with you 🍃', stamp: '🍃' },
+    { img: 'assets/postcards/6.jpg', front: 'round 2, still undefeated', back: 'Second waterfall. Same result. Wish I was there to click these 🥲', stamp: '📮' },
+  ];
+  const row = document.getElementById('pcards');
+  CARDS.forEach((c, i) => {
+    const b = el('button', 'pcard');
+    b.style.setProperty('--r', ((i % 2 ? 1 : -1) * (1.5 + (i % 3))).toFixed(1) + 'deg');
+    b.setAttribute('aria-label', 'Postcard ' + (i + 1));
+    b.innerHTML = `<span class="pcard-in">
+      <span class="pcard-face pcard-front"><img src="${c.img}" alt="" loading="lazy"><span class="pc-stamp">${c.stamp}<small>17</small></span><span class="pc-mark">NGA · 2026</span><span class="pc-cap">${esc(c.front)}</span></span>
+      <span class="pcard-face pcard-back"><span class="pcb-note">${esc(c.back)}</span><span class="pcb-addr"><b>To:</b> NGA 🐈‍⬛<br>the hills, wherever she is<br><i>from: Soilesh-The baddie</i></span><span class="pc-stamp">${c.stamp}<small>17</small></span><span class="pcb-n">${i + 1} / ${CARDS.length}</span></span>
+    </span>`;
+    b.addEventListener('click', () => { b.classList.toggle('flip'); SFX.flip(); });
+    row.appendChild(b);
+  });
+  row.addEventListener('scroll', () => { document.getElementById('pcardsHint').classList.add('gone'); }, { once: true, passive: true });
+}
+
+// ---------- Peekaboo: her face peeks in from the side, tap to send it away ----------
+{
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const pk = e.target.querySelector('.peek');
+    setTimeout(() => { pk.classList.add('in'); SFX.pop(); }, 900);
+    io.unobserve(e.target);
+  }), { threshold: .35 });
+  document.querySelectorAll('.peek').forEach(pk => {
+    io.observe(pk.parentElement);
+    pk.addEventListener('click', e => {
+      SFX.boing(); burst(e.clientX, e.clientY, ['💛', '✨', '😼'], 10);
+      pk.classList.remove('in'); pk.classList.add('bye');
+    });
+  });
 }
