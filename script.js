@@ -643,7 +643,10 @@ document.addEventListener('visibilitychange', () => {
     { img: 'assets/postcards/6.jpg', front: 'round 2, still undefeated', back: 'Second waterfall. Same result. Wish I was there to click these 🥲', stamp: '📮' },
   ];
   const row = document.getElementById('pcards');
-  CARDS.forEach((c, i) => {
+  const track = el('div', 'pc-track'); row.appendChild(track);
+  // two copies back to back so the slide loops without a seam
+  [...CARDS, ...CARDS].forEach((c, k) => {
+    const i = k % CARDS.length;
     const b = el('button', 'pcard');
     b.style.setProperty('--r', ((i % 2 ? 1 : -1) * (1.5 + (i % 3))).toFixed(1) + 'deg');
     b.setAttribute('aria-label', 'Postcard ' + (i + 1));
@@ -651,10 +654,16 @@ document.addEventListener('visibilitychange', () => {
       <span class="pcard-face pcard-front"><img src="${c.img}" alt="" loading="lazy"><span class="pc-stamp">${c.stamp}<small>17</small></span><span class="pc-mark">NGA · 2026</span><span class="pc-cap">${esc(c.front)}</span></span>
       <span class="pcard-face pcard-back"><span class="pcb-note">${esc(c.back)}</span><span class="pcb-addr"><b>To:</b> NGA 🐈‍⬛<br>the hills, wherever she is<br><i>from: Soilesh-The baddie</i></span><span class="pc-stamp">${c.stamp}<small>17</small></span><span class="pcb-n">${i + 1} / ${CARDS.length}</span></span>
     </span>`;
-    b.addEventListener('click', () => { b.classList.toggle('flip'); SFX.flip(); });
-    row.appendChild(b);
+    if (k >= CARDS.length) b.setAttribute('aria-hidden', 'true');
+    b.addEventListener('click', () => {
+      b.classList.toggle('flip'); SFX.flip();
+      row.classList.toggle('hold', !!track.querySelector('.pcard.flip'));   // stay still while she reads a back
+      document.getElementById('pcardsHint').classList.add('gone');
+    });
+    track.appendChild(b);
   });
-  row.addEventListener('scroll', () => { document.getElementById('pcardsHint').classList.add('gone'); }, { once: true, passive: true });
+  row.addEventListener('pointerdown', () => row.classList.add('touch'));
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => row.addEventListener(ev, () => row.classList.remove('touch')));
 }
 
 // ---------- Peekaboo: her face peeks in from the side, tap to send it away ----------
