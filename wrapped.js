@@ -48,10 +48,10 @@
 
     { cls: 'w-collage', dur: 6000, html: `${aur('bot', 'cool')}
       <div class="collage">
-        <div class="cp c1"><img src="assets/her-saree.jpg" alt=""></div>
-        <div class="cp c2"><img src="assets/her-smile.jpg" alt=""></div>
-        <div class="cp c3"><img src="assets/her-red.jpg" alt=""></div>
-        <div class="cp c4"><img src="assets/books.jpg" alt=""></div>
+        <div class="cp c1"><img src="assets/wrapped/purple.jpg" alt=""></div>
+        <div class="cp c2"><img src="assets/wrapped/red.jpg" alt=""></div>
+        <div class="cp c3"><img src="assets/wrapped/hills.jpg" alt=""></div>
+        <div class="cp c4"><img src="assets/wrapped/white.jpg" alt=""></div>
         <div class="note">this playlist has 13 different personalities</div>
         ${STK('cat-love', '😻', 'md')}
       </div>
@@ -91,7 +91,7 @@
       <div class="tc-hint fade">tap the card to flip it ✦</div>` },
 
     { cls: 'w-topartist', dur: 6500, html: `<div class="glow-bg"></div>${sparkles(10)}
-      <div class="ta-ph"><img src="assets/her-smile.jpg" alt=""></div>
+      <div class="ta-ph"><img src="${ARTIST_PHOTO}" alt=""></div>
       <div class="ta-k fade" style="animation-delay:.4s">My top artist</div>
       <h3 class="sm">${W('I listened to Tripti more than anyone this year,', .5)}${W('which makes me her', .7)}${W('<em>#1 fan.</em>', .9)}</h3>
       <p class="hand fade" style="animation-delay:1.5s">top 0.001% of her listeners. population: 1.</p>` },

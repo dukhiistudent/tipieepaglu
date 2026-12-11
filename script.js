@@ -331,14 +331,14 @@ document.querySelectorAll('.reveal').forEach(r => io.observe(r));
 // v3: tracks, shared player, stickers, posters, favourites bento
 // =====================================================================
 const TRACKS = [
-  { src: 'assets/voice/track1.m4a', title: '10:10 AM', sub: 'Dec 6, 2026', cover: 'assets/her-smile.jpg', tint: '#f2b84b', plays: '∞ plays' },
-  { src: 'assets/voice/track2.m4a', title: 'Poetry, Vol. 1', sub: 'Aug 4, 2025', cover: 'assets/her-saree.jpg', tint: '#8fb8dc', plays: '147 plays' },
-  { src: 'assets/voice/track3.m4a', title: 'Night Before Maths', sub: 'Feb 16, 2026', cover: 'assets/books.jpg', tint: '#9ac7a5', plays: '89 plays' },
-  { src: 'assets/voice/track4.m4a', title: 'Farewell Night (Twin Version)', sub: 'Feb 13, 2026', cover: 'assets/her-red.jpg', tint: '#f7a8a0', plays: '64 plays' },
-  { src: 'assets/voice/track5.m4a', title: 'Aien??', sub: 'May 10, 2026', cover: 'assets/icecream.jpg', tint: '#c9b8f0', plays: '41 plays' },
+  { src: 'assets/voice/track1.m4a', title: '10:10 AM', sub: 'Dec 6, 2026', cover: 'assets/wrapped/red-sq.jpg', tint: '#f2b84b', plays: '∞ plays' },
+  { src: 'assets/voice/track2.m4a', title: 'Poetry, Vol. 1', sub: 'Aug 4, 2025', cover: 'assets/wrapped/purple-sq.jpg', tint: '#8fb8dc', plays: '147 plays' },
+  { src: 'assets/voice/track3.m4a', title: 'Night Before Maths', sub: 'Feb 16, 2026', cover: 'assets/wrapped/white-sq.jpg', tint: '#9ac7a5', plays: '89 plays' },
+  { src: 'assets/voice/track4.m4a', title: 'Fit Check (Really Suits You)', sub: 'Feb 13, 2026', cover: 'assets/wrapped/fit-sq.jpg', tint: '#f7a8a0', plays: '64 plays' },
+  { src: 'assets/voice/track5.m4a', title: 'Aien??', sub: 'May 10, 2026', cover: 'assets/wrapped/hills-sq.jpg', tint: '#c9b8f0', plays: '41 plays' },
 ];
 const ARTIST = 'Tripti';
-const ARTIST_PHOTO = 'assets/her-saree.jpg';
+const ARTIST_PHOTO = 'assets/wrapped/artist.jpg';
 
 // Drop photos into assets/photos/ with these names. Missing ones show a placeholder.
 const PHOTOS = [

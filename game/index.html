@@ -153,17 +153,23 @@
   if (window.GAME_TITLE) document.title = window.GAME_TITLE;
 
   // ---------- images (placeholder tile if a file is missing) ----------
-  const imgOk = PIECES.map(() => false);
+  // start and final stay put; every level in between gets a new random spot each game
+  function shuffleMiddle() {
+    for (let i = TOP - 1; i > 1; i--) {
+      const j = 1 + Math.floor(Math.random() * i);
+      [PIECES[i], PIECES[j]] = [PIECES[j], PIECES[i]];
+    }
+  }
   PIECES.forEach((p, i) => {
     if (!p.img) return;
     const im = new Image();
-    im.onload = () => { imgOk[i] = true; refreshFaces(); };
+    im.onload = () => { p._ok = true; refreshFaces(); };
     im.src = p.img;
   });
   function fillFace(face, tier) {
     face.textContent = "";
     const p = PIECES[tier];
-    if (imgOk[tier]) {
+    if (p._ok) {
       const im = document.createElement("img");
       im.src = p.img; im.alt = p.name || ""; im.draggable = false; face.appendChild(im);
     } else {
@@ -292,6 +298,7 @@
   }
 
   function newGame() {
+    shuffleMiddle();
     tiles.forEach((t) => t.el.remove()); tiles.clear();
     grid = new Array(N * N).fill(null);
     score = 0; highest = 0; over = false; busy = false; pending = null; movesToSpawn = SPAWN_EVERY; best = loadBest();
@@ -310,7 +317,7 @@
   function unlocked(tier) {
     paintLevel();
     const p = PIECES[tier], t = $("toast");
-    t.innerHTML = `${imgOk[tier] ? `<img src="${p.img}" alt="">` : ""}<span><small>${tier === TOP ? "final boss unlocked" : "new unlock"}</small></span>`;
+    t.innerHTML = `${p._ok ? `<img src="${p.img}" alt="">` : ""}<span><small>${tier === TOP ? "final boss unlocked" : "new unlock"}</small></span>`;
     t.querySelector("span").appendChild(document.createTextNode(p.name || "Level " + (tier + 1)));
     t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 1800);
     if (tier === TOP) { sfx.top(); confetti(); setTimeout(win, 900); } else sfx.unlock();
