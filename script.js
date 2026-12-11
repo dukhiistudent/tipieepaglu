@@ -540,7 +540,7 @@ $('.hero-photo').addEventListener('click', e => { SFX.boing(); burst(e.clientX, 
 $('.stamp').addEventListener('click', e => { SFX.pop(); const s = e.currentTarget; s.classList.remove('thunk'); void s.offsetWidth; s.classList.add('thunk'); });
 // game iframe: keep it as tall as the board needs
 const gameFrame = $('#gameFrame');
-function fitGame() { if (gameFrame) gameFrame.style.height = Math.round(Math.min(gameFrame.clientWidth * .96, 560) + 150) + 'px'; }
+function fitGame() { if (gameFrame) gameFrame.style.height = Math.round(Math.min(gameFrame.clientWidth * .98, 560) + 160) + 'px'; }
 fitGame(); addEventListener('resize', fitGame);
 
 // ---------- Background song: plays throughout, ducks under voice notes / Guzarish ----------

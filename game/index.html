@@ -105,6 +105,13 @@
   .confetti { position: absolute; top: -10px; font-size: 20px; pointer-events: none; z-index: 11; animation: fall linear forwards; }
   @keyframes fall { to { transform: translateY(var(--fy, 700px)) rotate(540deg); opacity: .2; } }
   body.embed { min-height: 0; height: auto; padding: 4px 0; --board: min(96vw, 560px); overflow: hidden; }
+  /* phone polish: notch-safe, no double-tap zoom, thumb-sized buttons, readable help */
+  html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+  body:not(.embed) { padding: max(12px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); }
+  .foot { font-size: 13px; line-height: 1.35; }
+  .foot button { min-height: 40px; min-width: 44px; padding: 8px 14px; font-size: 14px; }
+  body.embed { --board: min(98vw, 560px); }
+  @media (max-height: 700px) and (orientation: portrait) { body:not(.embed) { gap: 7px; } }
 </style>
 </head>
 <body>
