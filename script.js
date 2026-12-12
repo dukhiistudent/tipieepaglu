@@ -657,13 +657,53 @@ document.addEventListener('visibilitychange', () => {
     if (k >= CARDS.length) b.setAttribute('aria-hidden', 'true');
     b.addEventListener('click', () => {
       b.classList.toggle('flip'); SFX.flip();
-      row.classList.toggle('hold', !!track.querySelector('.pcard.flip'));   // stay still while she reads a back
+      holdFor(2500);   // a short breather to read the back, then it slides on
       document.getElementById('pcardsHint').classList.add('gone');
     });
     track.appendChild(b);
   });
-  row.addEventListener('pointerdown', () => row.classList.add('touch'));
-  ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => row.addEventListener(ev, () => row.classList.remove('touch')));
+
+  // Endless slide that she can also swipe/drag by hand. It scrolls the row itself,
+  // and jumps back by one copy's width at either end so there's never a seam.
+  let holdUntil = 0, touching = false, last = 0, carry = 0;
+  const SPEED = 28;                                   // px per second
+  function holdFor(ms) { holdUntil = Math.max(holdUntil, performance.now() + ms); }
+  const half = () => track.scrollWidth / 2;
+  function wrap() {
+    const h = half();
+    if (row.scrollLeft >= h) row.scrollLeft -= h;
+    else if (row.scrollLeft <= 0) row.scrollLeft += h;
+  }
+  function tick(t) {
+    const dt = Math.min(64, t - (last || t)); last = t;
+    if (!touching && t > holdUntil && !document.hidden) {
+      carry += SPEED * dt / 1000;
+      const step = Math.floor(carry);
+      if (step) { row.scrollLeft += step; carry -= step; }
+    }
+    wrap();
+    requestAnimationFrame(tick);
+  }
+  row.scrollLeft = 1; requestAnimationFrame(tick);
+  // touch: native swipe; pause while the finger is down and a moment after
+  row.addEventListener('touchstart', () => { touching = true; }, { passive: true });
+  row.addEventListener('touchend', () => { touching = false; holdFor(1500); }, { passive: true });
+  row.addEventListener('wheel', () => holdFor(1500), { passive: true });
+  row.addEventListener('mouseenter', () => { touching = true; });
+  row.addEventListener('mouseleave', () => { touching = false; });
+  // mouse: drag to scroll (a real drag doesn't count as a tap)
+  let drag = null, eatClick = false;
+  row.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') drag = { x: e.clientX, moved: 0 }; });
+  addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x; drag.x = e.clientX; drag.moved += Math.abs(dx);
+    row.scrollLeft -= dx; wrap();
+  });
+  addEventListener('pointerup', () => {
+    if (drag && drag.moved > 6) { holdFor(1500); eatClick = true; setTimeout(() => { eatClick = false; }, 0); }
+    drag = null;
+  });
+  row.addEventListener('click', e => { if (eatClick) { e.stopPropagation(); e.preventDefault(); } }, true);
 }
 
 // ---------- Peekaboo: her face peeks in from the side, tap to send it away ----------
