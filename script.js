@@ -79,6 +79,8 @@ const PET_LINES = [
 const PSST = [
   'psst… wanna know how many days this site took?',
   'Not as many as the years I\'ve… nvm. Some other day 😔🥀',
+  'Well, when it\'d be good time to ask you out for a third time😭?',
+  'or I\'ve to wait another decade to confess my feelings again?😔',
   'Happy birthday, Tripti. For real. 🐈‍⬛',
 ];
 
@@ -319,8 +321,13 @@ blowBtn.addEventListener('click', async () => {
 
 // ---------- Easter egg ----------
 let psst = 0;
-$('#tinyCat').addEventListener('click', () => {
-  const p = $('#psst'); p.hidden = false; p.textContent = PSST[Math.min(psst++, PSST.length - 1)];
+$('#tinyCat').addEventListener('click', e => {
+  const p = $('#psst'); p.hidden = false;
+  p.textContent = PSST[Math.min(psst++, PSST.length - 1)];
+  p.classList.remove('in'); void p.offsetWidth; p.classList.add('in');
+  $('#catHint').classList.add('gone'); $('#tinyCat').classList.add('tapped');
+  $('#tapMore').hidden = psst >= PSST.length;          // keep nudging until the last line
+  SFX.purr(); burst(e.clientX, e.clientY, ['💛', '🐈‍⬛', '✨'], 8);
 });
 
 // ---------- Reveal on scroll ----------
