@@ -26,9 +26,9 @@ const ROLES = [
 
 
 const STORY = [
-  { d: '2 Aug 2025', t: 'The first wish', x: 'My 18th. You wished me before anyone else.',
+  { d: '2 Aug 2025', t: 'The first wish', x: 'My 18th. You wished me.',
     b: [['her', 'Happy birthday topper ji'], ['me', 'Best birthday gift ever']] },
-  { d: '17 Aug 2025', t: 'When things weren\'t okay at home', x: 'You stayed with me the whole day. Then smiled at one Sanskrit line.',
+  { d: '17 Aug 2025', t: 'When things weren\'t okay at home', x: 'You stayed with me. Then smiled at one Sanskrit line.',
     b: [['her', 'I\'m your friend, aren\'t I'], ['her', 'I believe you can ❤'], ['me', 'Your text is enough']] },
   { d: '1 Sep 2025', t: 'Raag Ahir Bhairavi', x: 'Migraine medicine, prescribed by you.' },
   { d: '3 Sep 2025', t: '"Miss Allrounder" is born', x: 'Volunteer, script writer, voice artist, actor, Leonardo DaVinci…',
@@ -39,7 +39,7 @@ const STORY = [
     b: [['her', 'Yay twin !!!! 3 tags in one year'], ['her', 'someone protect my baby from evil eyes 😭']] },
   { d: 'Feb 2026', t: 'Boards', b: [['me', 'LHS = RHS, hence proved'], ['her', 'if nothing works I\'ll just do bhangra in the middle 😭']] },
   { d: 'May 2026', t: 'Official', b: [['me', 'Bestie?'], ['her', 'Aren\'t you?'], ['me', 'Best friends?'], ['her', 'Ya!?']] },
-  { d: '1 Aug 2026', t: 'First wish. Again.', x: 'Two years, first both times. Doesn\'t feel like a coincidence ngl 😼',
+  { d: '1 Aug 2026', t: 'First wish. Again.', x: 'Two years. Doesn\'t feel like a coincidence ngl 😼',
     b: [['her', 'Happpiiee birthdayy soilesss 😼💅🏻'], ['me', 'be ready for the memes on your b\'day']] },
   { d: '11 Nov 2026', t: 'The cat finally arrived 🐈‍⬛', x: 'Two years of "I want a cat". Done.' },
   { d: '14 Dec 2026', t: 'Today', x: '17. And this site. You write what comes next, I\'ll edit it 😋🐈‍⬛' },
