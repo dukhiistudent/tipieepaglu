@@ -77,11 +77,8 @@ const PET_LINES = [
 ];
 
 const PSST = [
-  'psst… wanna know how many days this site took?',
-  'Not as many as the years I\'ve… nvm. Some other day 😔🥀',
   'Well, when it\'d be good time to ask you out for a third time😭?',
   'or I\'ve to wait another decade to confess my feelings again?😔',
-  'Happy birthday, Tripti. For real. 🐈‍⬛',
 ];
 
 // ---------- Helpers ----------
